@@ -12,6 +12,20 @@ public class Contatos implements Serializable {
 
     private String telefone;
 
+    public Contatos() {}
+
+    public Contatos(
+            String emailCorporativo,
+            String emailPessoal,
+            String celular,
+            String telefone
+    ) {
+        this.emailCorporativo = emailCorporativo;
+        this.emailPessoal = emailPessoal;
+        this.celular = celular;
+        this.telefone = telefone;
+    }
+
     public String getEmailCorporativo() {
         return emailCorporativo;
     }

@@ -199,4 +199,28 @@ public class Colaborador implements Serializable {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+    public void preencherDadosPessoais(
+            String nome,
+            String nomeSocial,
+            Cpf cpf,
+            Rg rg,
+            PisPasep pisPasep,
+            LocalDate dataNascimento,
+            Sexo sexo,
+            EstadoCivil estadoCivil,
+            String nacionalidade,
+            Filiacao filiacao
+    ) {
+        this.nome = nome;
+        this.nomeSocial = nomeSocial;
+        this.cpf = cpf;
+        this.rg = rg;
+        this.pisPasep = pisPasep;
+        this.dataNascimento = dataNascimento;
+        this.sexo = sexo;
+        this.estadoCivil = estadoCivil;
+        this.nacionalidade = nacionalidade;
+        this.filiacao = filiacao;
+    }
 }
