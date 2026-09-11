@@ -5,11 +5,11 @@ import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.r
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.EtapaCadastro;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.model.CadastroColaborador;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.model.Colaborador;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarDadosPessoaisUseCase;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarDadosPessoaisColaboradorUseCase;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.output.CadastroColaboradorGateway;
 
 public class RegistrarDadosPessoaisUseCaseImpl
-        implements RegistrarDadosPessoaisUseCase {
+        implements RegistrarDadosPessoaisColaboradorUseCase {
 
     private final CadastroColaboradorGateway cadastroGateway;
 

@@ -20,13 +20,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class RegistrarContatosUseCaseImplTest {
+class RegistrarContatosColaboradorUseCaseImplTest {
 
     @Mock
     private CadastroColaboradorGateway cadastroGateway;
 
     @InjectMocks
-    private RegistrarContatosUseCaseImpl useCase;
+    private RegistrarContatosColaboradorUseCaseImpl useCase;
 
     @Test
     void devePreencherContatosEAvancarParaEtapaEndereco() {
