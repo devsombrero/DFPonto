@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 public record CadastroColaboradorEntity(
 
         @Id
-        @Field("cCadColaborador")
         String id,
 
         @Field("cTenant")

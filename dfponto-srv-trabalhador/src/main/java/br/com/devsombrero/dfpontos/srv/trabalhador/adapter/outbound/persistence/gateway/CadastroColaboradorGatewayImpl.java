@@ -42,6 +42,7 @@ public class CadastroColaboradorGatewayImpl
     public Optional<CadastroColaborador> buscarPorId(
             final String id
     ) {
+        System.out.println("BUSCANDO = " + id);
         return repository
                 .findById(id)
                 .map(CadastroColaboradorMapper::toDomain);

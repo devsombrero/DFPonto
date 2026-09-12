@@ -21,9 +21,31 @@ public class RegistrarDadosPessoaisColaboradorUseCaseImpl
 
     @Override
     public RetornoEtapaCadastro preencherDadosPessoais(
-            RequisicaoDadosPessoais requisicao
+            final RequisicaoDadosPessoais requisicao
     ) {
-        Colaborador colaborador = new Colaborador();
+
+        if (requisicao == null) {
+            throw new IllegalArgumentException(
+                    "Requisição de dados pessoais não pode ser nula."
+            );
+        }
+
+        System.out.println(
+                "CADASTRO ID REQUEST = " +
+                requisicao.cadastroId()
+        );
+
+        CadastroColaborador cadastroColaborador =
+                cadastroGateway.buscarPorId(
+                        requisicao.cadastroId()
+                ).orElseThrow(
+                        () -> new IllegalArgumentException(
+                                "Não foi encontrado um cadastro com esse cadastroId."
+                        )
+                );
+
+        Colaborador colaborador =
+                cadastroColaborador.getColaborador();
 
         colaborador.preencherDadosPessoais(
                 requisicao.nome(),
@@ -38,23 +60,18 @@ public class RegistrarDadosPessoaisColaboradorUseCaseImpl
                 requisicao.filiacao()
         );
 
-        CadastroColaborador cadastroColaborador =
-                CadastroColaborador.criar(
-                        requisicao.tenantId(),
-                        colaborador
-                );
-
         cadastroColaborador.avancarPara(
                 EtapaCadastro.CONTATOS
         );
 
         cadastroColaborador =
-                cadastroGateway.salvar(cadastroColaborador);
+                cadastroGateway.salvar(
+                        cadastroColaborador
+                );
 
         return new RetornoEtapaCadastro(
                 cadastroColaborador.getId(),
                 cadastroColaborador.getEtapaAtual()
         );
     }
-
 }

@@ -26,6 +26,7 @@ public class CadastroColaborador {
         CadastroColaborador cadastro =
                 new CadastroColaborador();
 
+        cadastro.setColaborador(new Colaborador());
         cadastro.status = StatusCadastro.EM_ANDAMENTO;
         cadastro.etapaAtual = EtapaCadastro.DADOS_PESSOAIS;
         cadastro.criadoEm = LocalDateTime.now();
