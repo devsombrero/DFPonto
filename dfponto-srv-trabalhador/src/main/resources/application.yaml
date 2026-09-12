@@ -1,3 +1,6 @@
 spring:
   application:
     name: dfponto-srv-trabalhador
+  mongodb:
+    uri: mongodb://admin:admin@localhost:27017
+    database: mgodftrabalhador001
