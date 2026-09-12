@@ -10,6 +10,14 @@ public class Rg implements Serializable {
 
     private String uf;
 
+    public Rg() {}
+
+    public Rg(String numero, String orgaoEmissor, String uf) {
+        this.numero = numero;
+        this.orgaoEmissor = orgaoEmissor;
+        this.uf = uf;
+    }
+
     public String getNumero() {
         return numero;
     }

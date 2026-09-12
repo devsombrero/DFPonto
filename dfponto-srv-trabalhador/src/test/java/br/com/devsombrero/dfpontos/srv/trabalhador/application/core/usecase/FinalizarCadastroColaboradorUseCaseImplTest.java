@@ -6,9 +6,11 @@ import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.model.CadastroColaborador;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.model.Colaborador;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.output.CadastroColaboradorGateway;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.output.ColaboradorGateway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -23,24 +25,29 @@ class FinalizarCadastroColaboradorUseCaseImplTest {
     @Mock
     private CadastroColaboradorGateway cadastroGateway;
 
+    @Mock
+    private ColaboradorGateway colaboradorGateway;
+
     private FinalizarCadastroColaboradorUseCaseImpl useCase;
 
     @BeforeEach
     void setUp() {
         useCase = new FinalizarCadastroColaboradorUseCaseImpl(
-                cadastroGateway
+                cadastroGateway,
+                colaboradorGateway
         );
     }
 
     @Test
     void deveFinalizarCadastroComSucesso() {
-        // Arrange
+
         String cadastroId = "123";
         String urlFoto = "https://foto.com/perfil.jpg";
 
         Colaborador colaborador = new Colaborador();
-        CadastroColaborador cadastro = new CadastroColaborador();
+        colaborador.setId("COL001");
 
+        CadastroColaborador cadastro = new CadastroColaborador();
         cadastro.setId(cadastroId);
         cadastro.setColaborador(colaborador);
 
@@ -53,32 +60,125 @@ class FinalizarCadastroColaboradorUseCaseImplTest {
         when(cadastroGateway.buscarPorId(cadastroId))
                 .thenReturn(Optional.of(cadastro));
 
-        when(cadastroGateway.salvar(any(CadastroColaborador.class)))
-                .thenReturn(cadastro);
+        when(colaboradorGateway.salvar(colaborador))
+                .thenReturn(colaborador);
 
-        // Act
         RetornoEtapaCadastro retorno =
                 useCase.finalizarCadastro(requisicao);
 
-        // Assert
         assertNotNull(retorno);
-        assertEquals(cadastroId, retorno.cadastroId());
+        assertEquals("COL001", retorno.cadastroId());
         assertEquals(
                 EtapaCadastro.FINALIZADO,
                 retorno.etapaCadastro()
         );
 
-        assertEquals(
-                urlFoto,
-                cadastro.getColaborador().getFotoPerfil()
+        verify(colaboradorGateway)
+                .salvar(colaborador);
+
+        verify(cadastroGateway)
+                .removerPorId(cadastroId);
+    }
+
+    @Test
+    void devePreencherFotoPerfil() {
+
+        String urlFoto = "https://foto.com/perfil.jpg";
+
+        Colaborador colaborador = new Colaborador();
+        colaborador.setId("COL001");
+
+        CadastroColaborador cadastro = new CadastroColaborador();
+        cadastro.setId("123");
+        cadastro.setColaborador(colaborador);
+
+        when(cadastroGateway.buscarPorId("123"))
+                .thenReturn(Optional.of(cadastro));
+
+        when(colaboradorGateway.salvar(any()))
+                .thenReturn(colaborador);
+
+        useCase.finalizarCadastro(
+                new RequisicaoFinalizacaoCadastro(
+                        "123",
+                        urlFoto
+                )
         );
 
-        verify(cadastroGateway).buscarPorId(cadastroId);
-        verify(cadastroGateway).salvar(cadastro);
+        assertEquals(
+                urlFoto,
+                cadastro.getColaborador()
+                        .getFotoPerfil()
+        );
+    }
+
+    @Test
+    void deveMarcarCadastroComoFinalizado() {
+
+        Colaborador colaborador = new Colaborador();
+        colaborador.setId("COL001");
+
+        CadastroColaborador cadastro = new CadastroColaborador();
+        cadastro.setId("123");
+        cadastro.setColaborador(colaborador);
+
+        when(cadastroGateway.buscarPorId("123"))
+                .thenReturn(Optional.of(cadastro));
+
+        when(colaboradorGateway.salvar(any()))
+                .thenReturn(colaborador);
+
+        useCase.finalizarCadastro(
+                new RequisicaoFinalizacaoCadastro(
+                        "123",
+                        "foto"
+                )
+        );
+
+        assertEquals(
+                EtapaCadastro.FINALIZADO,
+                cadastro.getEtapaAtual()
+        );
+    }
+
+    @Test
+    void deveSalvarColaboradorAntesDeRemoverCadastro() {
+
+        Colaborador colaborador = new Colaborador();
+        colaborador.setId("COL001");
+
+        CadastroColaborador cadastro = new CadastroColaborador();
+        cadastro.setId("123");
+        cadastro.setColaborador(colaborador);
+
+        when(cadastroGateway.buscarPorId("123"))
+                .thenReturn(Optional.of(cadastro));
+
+        when(colaboradorGateway.salvar(any()))
+                .thenReturn(colaborador);
+
+        useCase.finalizarCadastro(
+                new RequisicaoFinalizacaoCadastro(
+                        "123",
+                        "foto"
+                )
+        );
+
+        InOrder inOrder = inOrder(
+                colaboradorGateway,
+                cadastroGateway
+        );
+
+        inOrder.verify(colaboradorGateway)
+                .salvar(any());
+
+        inOrder.verify(cadastroGateway)
+                .removerPorId("123");
     }
 
     @Test
     void deveLancarExcecaoQuandoRequisicaoForNula() {
+
         IllegalArgumentException exception =
                 assertThrows(
                         IllegalArgumentException.class,
@@ -90,26 +190,27 @@ class FinalizarCadastroColaboradorUseCaseImplTest {
                 exception.getMessage()
         );
 
-        verifyNoInteractions(cadastroGateway);
+        verifyNoInteractions(
+                cadastroGateway,
+                colaboradorGateway
+        );
     }
 
     @Test
     void deveLancarExcecaoQuandoCadastroNaoForEncontrado() {
-        // Arrange
-        RequisicaoFinalizacaoCadastro requisicao =
-                new RequisicaoFinalizacaoCadastro(
-                        "123",
-                        "https://foto.com/perfil.jpg"
-                );
 
         when(cadastroGateway.buscarPorId("123"))
                 .thenReturn(Optional.empty());
 
-        // Act + Assert
         IllegalArgumentException exception =
                 assertThrows(
                         IllegalArgumentException.class,
-                        () -> useCase.finalizarCadastro(requisicao)
+                        () -> useCase.finalizarCadastro(
+                                new RequisicaoFinalizacaoCadastro(
+                                        "123",
+                                        "foto"
+                                )
+                        )
                 );
 
         assertEquals(
@@ -117,8 +218,43 @@ class FinalizarCadastroColaboradorUseCaseImplTest {
                 exception.getMessage()
         );
 
-        verify(cadastroGateway).buscarPorId("123");
+        verify(cadastroGateway)
+                .buscarPorId("123");
+
+        verifyNoInteractions(colaboradorGateway);
+
         verify(cadastroGateway, never())
-                .salvar(any());
+                .removerPorId(any());
+    }
+
+    @Test
+    void naoDeveRemoverCadastroQuandoSalvarColaboradorFalhar() {
+
+        Colaborador colaborador = new Colaborador();
+
+        CadastroColaborador cadastro = new CadastroColaborador();
+        cadastro.setId("123");
+        cadastro.setColaborador(colaborador);
+
+        when(cadastroGateway.buscarPorId("123"))
+                .thenReturn(Optional.of(cadastro));
+
+        when(colaboradorGateway.salvar(any()))
+                .thenThrow(
+                        new RuntimeException("Erro ao salvar")
+                );
+
+        assertThrows(
+                RuntimeException.class,
+                () -> useCase.finalizarCadastro(
+                        new RequisicaoFinalizacaoCadastro(
+                                "123",
+                                "foto"
+                        )
+                )
+        );
+
+        verify(cadastroGateway, never())
+                .removerPorId(any());
     }
 }

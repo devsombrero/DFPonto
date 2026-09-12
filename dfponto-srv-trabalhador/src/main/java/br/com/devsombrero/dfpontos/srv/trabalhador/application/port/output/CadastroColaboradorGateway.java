@@ -7,4 +7,5 @@ import java.util.Optional;
 public interface CadastroColaboradorGateway {
     CadastroColaborador salvar(CadastroColaborador cadastro);
     Optional<CadastroColaborador> buscarPorId(String id);
+    void removerPorId(String id);
 }

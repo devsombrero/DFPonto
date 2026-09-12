@@ -25,7 +25,7 @@ class RegistrarDadosPessoaisColaboradorUseCaseImplTest {
     private CadastroColaboradorGateway cadastroGateway;
 
     @InjectMocks
-    private RegistrarDadosPessoaisUseCaseImpl useCase;
+    private RegistrarDadosPessoaisColaboradorUseCaseImpl useCase;
 
     private RequisicaoDadosPessoais requisicao;
 

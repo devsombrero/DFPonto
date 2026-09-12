@@ -8,12 +8,12 @@ import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.model
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarDadosPessoaisColaboradorUseCase;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.output.CadastroColaboradorGateway;
 
-public class RegistrarDadosPessoaisUseCaseImpl
+public class RegistrarDadosPessoaisColaboradorUseCaseImpl
         implements RegistrarDadosPessoaisColaboradorUseCase {
 
     private final CadastroColaboradorGateway cadastroGateway;
 
-    public RegistrarDadosPessoaisUseCaseImpl(
+    public RegistrarDadosPessoaisColaboradorUseCaseImpl(
             final CadastroColaboradorGateway cadastroGateway
     ) {
         this.cadastroGateway = cadastroGateway;
