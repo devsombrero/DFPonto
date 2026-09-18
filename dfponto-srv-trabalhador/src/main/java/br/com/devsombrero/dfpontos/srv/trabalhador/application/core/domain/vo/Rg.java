@@ -12,6 +12,10 @@ public class Rg implements Serializable {
 
     public Rg() {}
 
+    public Rg(String numero) {
+        this.numero = numero;
+    }
+
     public Rg(String numero, String orgaoEmissor, String uf) {
         this.numero = numero;
         this.orgaoEmissor = orgaoEmissor;

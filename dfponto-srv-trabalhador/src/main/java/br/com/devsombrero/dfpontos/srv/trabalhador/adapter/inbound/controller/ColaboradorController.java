@@ -1,12 +1,12 @@
 package br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.controller;
 
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.ContatosRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.DadosPessoaisRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.DocumentosRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.EnderecoRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.FinalizacaoCadastroRequest;
+import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.*;
+import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.response.RetornoColaborador;
 import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.response.RetornoEtapaCadastroResponse;
+import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.mapper.ColaboradorInboundMapper;
 import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.service.ColaboradorService;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.model.Colaborador;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.vo.Paginado;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -132,5 +132,21 @@ public class ColaboradorController implements SwaggerColaboradorController {
                                 )
                         )
                 );
+    }
+
+    @Override
+    @GetMapping
+    public ResponseEntity<Paginado<RetornoColaborador>> buscarPorFiltros(
+            @ModelAttribute BuscarColaboradorRequest request
+    ) {
+
+        Paginado<RetornoColaborador> resultado =
+                colaboradorService.buscarPorFiltros(
+                        request.toDomain()
+                );
+
+        return ResponseEntity.ok(
+                resultado
+        );
     }
 }

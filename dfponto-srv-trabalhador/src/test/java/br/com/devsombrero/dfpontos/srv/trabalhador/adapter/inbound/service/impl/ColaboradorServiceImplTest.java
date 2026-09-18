@@ -1,18 +1,14 @@
 package br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.service.impl;
 
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.request.RequisicaoContatos;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.request.RequisicaoDadosPessoais;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.request.RequisicaoDocumentos;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.request.RequisicaoEndereco;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.request.RequisicaoFinalizacaoCadastro;
+import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.response.RetornoColaborador;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.request.*;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.response.RetornoEtapaCadastro;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.EtapaCadastro;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.FinalizarCadastroColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarContatosColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarDadosPessoaisColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarDocumentosColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarEnderecoColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.StartCadastroColaboradorUseCase;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.model.Colaborador;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.vo.Cpf;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.vo.Paginado;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.vo.Rg;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -44,6 +40,9 @@ class ColaboradorServiceImplTest {
 
     @Mock
     private FinalizarCadastroColaboradorUseCase finalizarCadastroColaboradorUseCase;
+
+    @Mock
+    private BuscarColaboradoresViaFiltrosUseCase buscarColaboradoresViaFiltrosUseCase;
 
     @InjectMocks
     private ColaboradorServiceImpl colaboradorService;
@@ -207,5 +206,49 @@ class ColaboradorServiceImplTest {
 
         verify(finalizarCadastroColaboradorUseCase)
                 .finalizarCadastro(requisicao);
+    }
+
+    @Test
+    void deveBuscarColaboradoresPorFiltros() {
+
+        RequisicaoFiltroColaborador requisicao =
+                new RequisicaoFiltroColaborador(
+                        "TENANT-01",
+                        "COLAB-01",
+                        "João Silva",
+                        new Cpf("12345678901"),
+                        new Rg("1234567", "SSP", "PE"),
+                        0,
+                        10
+                );
+
+        Colaborador colaborador = mock(Colaborador.class);
+
+        Paginado<Colaborador> retorno =
+                new Paginado<>(
+                        java.util.List.of(colaborador),
+                        0,
+                        1,
+                        1,
+                        10
+                );
+
+        when(
+                buscarColaboradoresViaFiltrosUseCase
+                        .buscar(requisicao)
+        ).thenReturn(retorno);
+
+        Paginado<RetornoColaborador> resultado =
+                colaboradorService.buscarPorFiltros(
+                        requisicao
+                );
+
+        assertEquals(1, resultado.getConteudo().size());
+        assertEquals(0, resultado.getPaginaAtual());
+        assertEquals(1, resultado.getTotalPaginas());
+        assertEquals(1, resultado.getTotalConteudo());
+
+        verify(buscarColaboradoresViaFiltrosUseCase)
+                .buscar(requisicao);
     }
 }

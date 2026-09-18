@@ -1,17 +1,7 @@
 package br.com.devsombrero.dfpontos.srv.trabalhador.config;
 
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.usecase.FinalizarCadastroColaboradorUseCaseImpl;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.usecase.RegistrarContatosColaboradorUseCaseImpl;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.usecase.RegistrarDadosPessoaisColaboradorUseCaseImpl;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.usecase.RegistrarDocumentosColaboradorUseCaseImpl;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.usecase.RegistrarEnderecoColaboradorUseCaseImpl;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.usecase.StartCadastroColaboradorUseCaseImpl;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.FinalizarCadastroColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarContatosColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarDadosPessoaisColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarDocumentosColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.RegistrarEnderecoColaboradorUseCase;
-import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.StartCadastroColaboradorUseCase;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.usecase.*;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.input.*;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.output.CadastroColaboradorGateway;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.port.output.ColaboradorGateway;
 import org.springframework.context.annotation.Bean;
@@ -62,6 +52,15 @@ public class UseCaseConfig {
     ) {
         return new FinalizarCadastroColaboradorUseCaseImpl(
                 cadastroGateway,
+                colaboradorGateway
+        );
+    }
+
+    @Bean
+    public BuscarColaboradoresViaFiltrosUseCase buscarColaboradoresViaFiltrosUseCase(
+            final ColaboradorGateway colaboradorGateway
+    ) {
+        return new BuscarColaboradesViaFiltroUseCaseImpl(
                 colaboradorGateway
         );
     }

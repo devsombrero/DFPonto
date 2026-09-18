@@ -3,7 +3,9 @@ package br.com.devsombrero.dfpontos.srv.trabalhador.adapter.outbound.persistence
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.EstadoCivil;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.Sexo;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.vo.*;
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -65,9 +67,11 @@ public record ColaboradorEntity (
         String fotoPerfil,
 
         @Field("dhCriacao")
+        @CreatedDate
         LocalDateTime createdAt,
 
         @Field("dhAtualizacao")
+        @LastModifiedDate
         LocalDateTime updatedAt
 
 ) {

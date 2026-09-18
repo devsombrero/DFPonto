@@ -1,16 +1,15 @@
 package br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.controller;
 
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.ContatosRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.DadosPessoaisRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.DocumentosRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.EnderecoRequest;
-import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.FinalizacaoCadastroRequest;
+import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.*;
+import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.response.RetornoColaborador;
 import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.response.RetornoEtapaCadastroResponse;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.vo.Paginado;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -143,5 +142,27 @@ public interface SwaggerColaboradorController {
     )
     ResponseEntity<RetornoEtapaCadastroResponse> finalizarCadastro(
             @RequestBody FinalizacaoCadastroRequest request
+    );
+
+    @GetMapping(
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    @Operation(
+            summary = "Buscar colaboradores",
+            description = """
+                Realiza a busca paginada de colaboradores utilizando os filtros informados.
+                """
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Consulta realizada com sucesso"
+    )
+    @ApiResponse(
+            responseCode = "400",
+            description = "Parâmetros inválidos"
+    )
+    ResponseEntity<Paginado<RetornoColaborador>> buscarPorFiltros(
+            @ParameterObject
+            @ModelAttribute BuscarColaboradorRequest request
     );
 }

@@ -5,10 +5,12 @@ import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.D
 import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.DocumentosRequest;
 import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.EnderecoRequest;
 import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.request.FinalizacaoCadastroRequest;
+import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.dto.response.RetornoColaborador;
 import br.com.devsombrero.dfpontos.srv.trabalhador.adapter.inbound.service.ColaboradorService;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.dto.response.RetornoEtapaCadastro;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.EstadoCivil;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.EtapaCadastro;
+import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.vo.Paginado;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -21,8 +23,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -217,5 +218,67 @@ class ColaboradorControllerTest {
                 .andExpect(jsonPath("$.etapaCadastro").value("FINALIZADO"));
 
         verify(colaboradorService).finalizarCadastro(any());
+    }
+
+    @Test
+    @DisplayName("Deve buscar colaboradores por filtros")
+    void deveBuscarColaboradoresPorFiltros() throws Exception {
+
+        RetornoColaborador colaborador =
+                new RetornoColaborador(
+                        "COLAB-01",
+                        "TENANT-01",
+                        "MAT001",
+                        "João Silva",
+                        "João Silva",
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                );
+
+        Paginado<RetornoColaborador> retorno =
+                new Paginado<>(
+                        java.util.List.of(colaborador),
+                        0,
+                        1,
+                        1,
+                        10
+                );
+
+        when(
+                colaboradorService.buscarPorFiltros(any())
+        ).thenReturn(retorno);
+
+        mockMvc.perform(
+                        get("/api/v1/colaboradores")
+                                .param("tenantId", "TENANT-01")
+                                .param("nome", "João Silva")
+                                .param("cpf", "12345678901")
+                                .param("pagina", "0")
+                                .param("tamanho", "10")
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paginaAtual").value(0))
+                .andExpect(jsonPath("$.totalPaginas").value(1))
+                .andExpect(jsonPath("$.totalConteudo").value(1))
+                .andExpect(jsonPath("$.tamanhoElementos").value(10))
+                .andExpect(jsonPath("$.conteudo[0].id").value("COLAB-01"))
+                .andExpect(jsonPath("$.conteudo[0].tenantId").value("TENANT-01"))
+                .andExpect(jsonPath("$.conteudo[0].matricula").value("MAT001"))
+                .andExpect(jsonPath("$.conteudo[0].nome").value("João Silva"));
+
+        verify(colaboradorService)
+                .buscarPorFiltros(any());
     }
 }

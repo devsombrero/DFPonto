@@ -2,7 +2,9 @@ package br.com.devsombrero.dfpontos.srv.trabalhador.adapter.outbound.persistence
 
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.EtapaCadastro;
 import br.com.devsombrero.dfpontos.srv.trabalhador.application.core.domain.enums.StatusCadastro;
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -27,9 +29,11 @@ public record CadastroColaboradorEntity(
         ColaboradorEntity colaborador,
 
         @Field("dhCriadoEm")
+        @CreatedDate
         LocalDateTime criadoEm,
 
         @Field("dhAtualizadoEm")
+        @LastModifiedDate
         LocalDateTime atualizadoEm
 
 ) {
