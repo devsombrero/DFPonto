@@ -25,7 +25,7 @@ class EmpresaDocumentTest {
     @Test
     void atualizarDeveSubstituirApenasValoresPreenchidos() {
         EmpresaDocument original = EmpresaDocument.fromDomain(EmpresaFixture.empresaSalva());
-        Endereco novoEndereco = new Endereco("Av. Brasil", "1", null, "Jardim", "Rio de Janeiro", "RJ", "20000000");
+        Endereco novoEndereco = new Endereco("Av. Brasil", "1", "Sala 9", "Jardim", "Rio de Janeiro", "RJ", "20000000");
         Empresa alteracao = new Empresa("Nova Razão", null, "", "   ", "novo@dfponto.com",
                 null, novoEndereco, StatusEmpresa.INATIVA);
 
@@ -50,5 +50,31 @@ class EmpresaDocumentTest {
         Empresa alteracao = new Empresa(null, null, null, null, null, null, null, null);
 
         assertThat(original.atualizar(alteracao)).isEqualTo(original);
+    }
+
+    @Test
+    void atualizarComEnderecoParcialDeveManterOsDemaisCampos() {
+        EmpresaDocument original = EmpresaDocument.fromDomain(EmpresaFixture.empresaSalva());
+        Endereco somenteCep = new Endereco(null, null, null, null, null, null, "20000000");
+        Empresa alteracao = new Empresa(null, null, null, null, null, null, somenteCep, null);
+
+        Endereco endereco = original.atualizar(alteracao).endereco();
+
+        assertThat(endereco.cep()).isEqualTo("20000000");
+        assertThat(endereco.logradouro()).isEqualTo("Rua das Flores");
+        assertThat(endereco.numero()).isEqualTo("100");
+        assertThat(endereco.complemento()).isEqualTo("Sala 2");
+        assertThat(endereco.bairro()).isEqualTo("Centro");
+        assertThat(endereco.cidade()).isEqualTo("São Paulo");
+        assertThat(endereco.uf()).isEqualTo("SP");
+    }
+
+    @Test
+    void atualizarSemEnderecoAtualDeveUsarONovo() {
+        Empresa semEndereco = new Empresa("Razão", null, EmpresaFixture.CNPJ, null, "a@b.com", "1", null, null);
+        EmpresaDocument original = EmpresaDocument.fromDomain(semEndereco);
+        Empresa alteracao = new Empresa(null, null, null, null, null, null, EmpresaFixture.endereco(), null);
+
+        assertThat(original.atualizar(alteracao).endereco()).isEqualTo(EmpresaFixture.endereco());
     }
 }

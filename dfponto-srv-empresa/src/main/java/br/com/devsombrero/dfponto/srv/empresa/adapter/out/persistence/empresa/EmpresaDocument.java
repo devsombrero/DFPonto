@@ -73,10 +73,26 @@ public record EmpresaDocument(
                 valorOuAtual(this.inscricaoEstadual, empresa.inscricaoEstadual()),
                 valorOuAtual(this.email, empresa.email()),
                 valorOuAtual(this.telefone, empresa.telefone()),
-                valorOuAtual(this.endereco, empresa.endereco()),
+                mesclarEndereco(this.endereco, empresa.endereco()),
                 valorOuAtual(this.status, empresa.status()),
                 this.dataCriacao,
                 this.dataAtualizacao
+        );
+    }
+
+    private static Endereco mesclarEndereco(Endereco atual, Endereco novo) {
+        if (novo == null || atual == null) {
+            return valorOuAtual(atual, novo);
+        }
+
+        return new Endereco(
+                valorOuAtual(atual.logradouro(), novo.logradouro()),
+                valorOuAtual(atual.numero(), novo.numero()),
+                valorOuAtual(atual.complemento(), novo.complemento()),
+                valorOuAtual(atual.bairro(), novo.bairro()),
+                valorOuAtual(atual.cidade(), novo.cidade()),
+                valorOuAtual(atual.uf(), novo.uf()),
+                valorOuAtual(atual.cep(), novo.cep())
         );
     }
 }
