@@ -30,6 +30,15 @@ public class KafkaEventoAdapter implements EventoOutputPort {
 
     @Override
     public void publicar(Evento<?> evento) {
+        try {
+            enviar(evento);
+        } catch (RuntimeException erro) {
+            logger.error(getClass(), "Falha ao publicar evento " + evento.tipo()
+                    + " no tópico " + topico, erro);
+        }
+    }
+
+    private void enviar(Evento<?> evento) {
         String mensagem = jsonMapper.writeValueAsString(evento);
 
         kafkaTemplate.send(topico, evento.id(), mensagem)

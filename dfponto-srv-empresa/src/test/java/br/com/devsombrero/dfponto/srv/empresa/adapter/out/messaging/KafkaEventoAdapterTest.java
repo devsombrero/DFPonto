@@ -72,4 +72,15 @@ class KafkaEventoAdapterTest {
         verify(logger).error(KafkaEventoAdapter.class,
                 "Falha ao publicar evento EMPRESA_CRIADA no tópico " + TOPICO, erro);
     }
+
+    @Test
+    void deveRegistrarErroQuandoEnvioFalhaAntesDoFuture() {
+        RuntimeException erro = new RuntimeException("metadados indisponíveis");
+        when(kafkaTemplate.send(eq(TOPICO), eq(EmpresaFixture.ID), anyString())).thenThrow(erro);
+
+        adapter.publicar(evento);
+
+        verify(logger).error(KafkaEventoAdapter.class,
+                "Falha ao publicar evento EMPRESA_CRIADA no tópico " + TOPICO, erro);
+    }
 }
