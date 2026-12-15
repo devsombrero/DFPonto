@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dfponto-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: trabalhador
+              uri: ${TRABALHADOR_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/v1/colaboradores/**
+            - id: vinculo-trabalhador
+              uri: ${VINCULO_TRABALHADOR_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/v1/vinculos/**
+            - id: cargo
+              uri: ${CARGO_URL:http://localhost:8083}
+              predicates:
+                - Path=/api/v1/cargos/**
+            - id: departamento
+              uri: ${DEPARTAMENTO_URL:http://localhost:8084}
+              predicates:
+                - Path=/api/v1/departamentos/**
+            - id: jornada
+              uri: ${JORNADA_URL:http://localhost:8085}
+              predicates:
+                - Path=/api/v1/jornadas/**
+            - id: escala-trabalhador
+              uri: ${ESCALA_TRABALHADOR_URL:http://localhost:8086}
+              predicates:
+                - Path=/api/v1/escalas/**
+            - id: marcacao-ponto
+              uri: ${MARCACAO_PONTO_URL:http://localhost:8087}
+              predicates:
+                - Path=/api/v1/marcacoes/**
+            - id: apuracao-diaria
+              uri: ${APURACAO_DIARIA_URL:http://localhost:8088}
+              predicates:
+                - Path=/api/v1/apuracoes/**
+            - id: banco-horas
+              uri: ${BANCO_HORAS_URL:http://localhost:8089}
+              predicates:
+                - Path=/api/v1/banco-horas/**
+            - id: afastamento
+              uri: ${AFASTAMENTO_URL:http://localhost:8090}
+              predicates:
+                - Path=/api/v1/afastamentos/**
+            - id: ferias
+              uri: ${FERIAS_URL:http://localhost:8091}
+              predicates:
+                - Path=/api/v1/ferias/**
+            - id: empresa
+              uri: ${EMPRESA_URL:http://localhost:8092}
+              predicates:
+                - Path=/api/v1/empresas/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
