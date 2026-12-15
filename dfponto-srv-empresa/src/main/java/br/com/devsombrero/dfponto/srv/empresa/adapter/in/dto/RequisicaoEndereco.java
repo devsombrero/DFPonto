@@ -7,25 +7,25 @@ import jakarta.validation.constraints.Pattern;
 
 @Schema(name = "RequisicaoEndereco", description = "Endereço da empresa")
 public record RequisicaoEndereco(
-        @NotBlank(message = "Logradouro é obrigatório")
+        @NotBlank(groups = Cadastro.class, message = "Logradouro é obrigatório")
         String logradouro,
 
-        @NotBlank(message = "Número é obrigatório")
+        @NotBlank(groups = Cadastro.class, message = "Número é obrigatório")
         String numero,
 
         String complemento,
 
-        @NotBlank(message = "Bairro é obrigatório")
+        @NotBlank(groups = Cadastro.class, message = "Bairro é obrigatório")
         String bairro,
 
-        @NotBlank(message = "Cidade é obrigatória")
+        @NotBlank(groups = Cadastro.class, message = "Cidade é obrigatória")
         String cidade,
 
-        @NotBlank(message = "UF é obrigatória")
+        @NotBlank(groups = Cadastro.class, message = "UF é obrigatória")
         @Pattern(regexp = "[A-Z]{2}", message = "UF deve ter duas letras maiúsculas")
         String uf,
 
-        @NotBlank(message = "CEP é obrigatório")
+        @NotBlank(groups = Cadastro.class, message = "CEP é obrigatório")
         @Pattern(regexp = "\\d{8}", message = "CEP deve ter 8 dígitos")
         String cep
 ) {

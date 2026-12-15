@@ -11,25 +11,25 @@ import jakarta.validation.constraints.Pattern;
 
 @Schema(name = "RequisicaoEmpresa", description = "Dados do empregador")
 public record RequisicaoEmpresa(
-        @NotBlank(message = "Razão social é obrigatória")
+        @NotBlank(groups = Cadastro.class, message = "Razão social é obrigatória")
         String razaoSocial,
 
         String nomeFantasia,
 
-        @NotBlank(message = "CNPJ é obrigatório")
+        @NotBlank(groups = Cadastro.class, message = "CNPJ é obrigatório")
         @Pattern(regexp = "\\d{14}", message = "CNPJ deve ter 14 dígitos")
         String cnpj,
 
         String inscricaoEstadual,
 
-        @NotBlank(message = "E-mail é obrigatório")
+        @NotBlank(groups = Cadastro.class, message = "E-mail é obrigatório")
         @Email(message = "E-mail inválido")
         String email,
 
-        @NotBlank(message = "Telefone é obrigatório")
+        @NotBlank(groups = Cadastro.class, message = "Telefone é obrigatório")
         String telefone,
 
-        @NotNull(message = "Endereço é obrigatório")
+        @NotNull(groups = Cadastro.class, message = "Endereço é obrigatório")
         @Valid
         RequisicaoEndereco endereco,
 

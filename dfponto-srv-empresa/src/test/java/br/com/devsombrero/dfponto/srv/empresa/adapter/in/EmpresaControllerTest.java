@@ -236,4 +236,20 @@ class EmpresaControllerTest {
                 .andExpect(jsonPath("$.erro").value("Internal Server Error"))
                 .andExpect(jsonPath("$.mensagem").value("falha inesperada"));
     }
+
+    @Test
+    void atualizarComFormatoInvalidoDeveRetornar400() throws Exception {
+        mockMvc.perform(patch(URL + "/{id}", ID)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cnpj\": \"12.345.678/0001-99\", \"email\": \"invalido\", \"endereco\": {\"cep\": \"1\"}}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detalhes", hasSize(3)))
+                .andExpect(jsonPath("$.detalhes", hasItems(
+                        "cnpj: CNPJ deve ter 14 dígitos",
+                        "email: E-mail inválido",
+                        "endereco.cep: CEP deve ter 8 dígitos"
+                )));
+
+        verifyNoInteractions(empresaService);
+    }
 }

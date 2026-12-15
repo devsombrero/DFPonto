@@ -4,8 +4,10 @@ import br.com.devsombrero.dfponto.srv.empresa.adapter.in.dto.RequisicaoEmpresa;
 import br.com.devsombrero.dfponto.srv.empresa.domain.dto.RetornoEmpresa;
 import br.com.devsombrero.dfponto.srv.empresa.domain.model.Paginado;
 import br.com.devsombrero.dfponto.srv.empresa.domain.service.EmpresaService;
-import jakarta.validation.Valid;
+import br.com.devsombrero.dfponto.srv.empresa.adapter.in.dto.Cadastro;
+import jakarta.validation.groups.Default;
 import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,7 +27,7 @@ public class EmpresaController implements SwaggerEmpresaController {
     }
 
     @Override
-    public RetornoEmpresa cadastrar(@Valid @RequestBody RequisicaoEmpresa requisicaoEmpresa) {
+    public RetornoEmpresa cadastrar(@Validated({Cadastro.class, Default.class}) @RequestBody RequisicaoEmpresa requisicaoEmpresa) {
         return empresaService.cadastrar(requisicaoEmpresa.toDomain());
     }
 
@@ -42,7 +44,7 @@ public class EmpresaController implements SwaggerEmpresaController {
     @Override
     public RetornoEmpresa atualizar(
             @PathVariable String id,
-            @RequestBody RequisicaoEmpresa requisicaoEmpresa
+            @Validated @RequestBody RequisicaoEmpresa requisicaoEmpresa
     ) {
         return empresaService.atualizar(id, requisicaoEmpresa.toDomain());
     }
