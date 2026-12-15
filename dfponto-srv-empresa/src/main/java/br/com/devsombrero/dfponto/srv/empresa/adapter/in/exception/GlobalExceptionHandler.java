@@ -5,6 +5,7 @@ import br.com.devsombrero.dfponto.srv.empresa.domain.exception.EntidadeNotFoundE
 import br.com.devsombrero.dfponto.srv.empresa.domain.exception.EntidadeUnprocessableException;
 import br.com.devsombrero.dfponto.srv.empresa.domain.exception.RequisicaoInvalidaException;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -137,9 +139,11 @@ public class GlobalExceptionHandler {
             Exception exception,
             HttpServletRequest request
     ) {
+        log.error("Erro inesperado em {}", request.getRequestURI(), exception);
+
         return criarResposta(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                exception.getMessage(),
+                "Erro interno no servidor",
                 request.getRequestURI(),
                 List.of()
         );

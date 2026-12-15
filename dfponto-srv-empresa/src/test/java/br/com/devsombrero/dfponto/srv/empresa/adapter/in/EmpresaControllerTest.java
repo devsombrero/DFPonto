@@ -235,7 +235,7 @@ class EmpresaControllerTest {
                 .andExpect(status().isInternalServerError())
                 .andExpect(jsonPath("$.status").value(500))
                 .andExpect(jsonPath("$.erro").value("Internal Server Error"))
-                .andExpect(jsonPath("$.mensagem").value("falha inesperada"));
+                .andExpect(jsonPath("$.mensagem").value("Erro interno no servidor"));
     }
 
     @Test
