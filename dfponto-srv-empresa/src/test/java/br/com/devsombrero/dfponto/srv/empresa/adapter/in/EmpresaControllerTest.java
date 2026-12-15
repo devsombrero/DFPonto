@@ -34,6 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -263,5 +264,26 @@ class EmpresaControllerTest {
                         .content(EmpresaFixture.jsonValido()))
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.mensagem").value("Já existe uma empresa cadastrada com o CNPJ informado"));
+    }
+
+    @Test
+    void metodoNaoSuportadoDeveRetornar405ComAllow() throws Exception {
+        mockMvc.perform(put(URL + "/{id}", ID))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(header().exists("Allow"))
+                .andExpect(jsonPath("$.status").value(405));
+
+        verifyNoInteractions(empresaService);
+    }
+
+    @Test
+    void tipoDeConteudoNaoSuportadoDeveRetornar415() throws Exception {
+        mockMvc.perform(post(URL)
+                        .contentType(MediaType.TEXT_PLAIN)
+                        .content("texto"))
+                .andExpect(status().isUnsupportedMediaType())
+                .andExpect(jsonPath("$.status").value(415));
+
+        verifyNoInteractions(empresaService);
     }
 }

@@ -7,9 +7,11 @@ import br.com.devsombrero.dfponto.srv.empresa.domain.exception.RequisicaoInvalid
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -139,6 +141,16 @@ public class GlobalExceptionHandler {
             Exception exception,
             HttpServletRequest request
     ) {
+        if (exception instanceof ErrorResponse erroSpring) {
+            return criarResposta(
+                    HttpStatus.valueOf(erroSpring.getStatusCode().value()),
+                    erroSpring.getBody().getDetail(),
+                    request.getRequestURI(),
+                    List.of(),
+                    erroSpring.getHeaders()
+            );
+        }
+
         log.error("Erro inesperado em {}", request.getRequestURI(), exception);
 
         return criarResposta(
@@ -155,7 +167,16 @@ public class GlobalExceptionHandler {
             String path,
             List<String> detalhes
     ) {
+        return criarResposta(status, mensagem, path, detalhes, HttpHeaders.EMPTY);
+    }
 
+    private ResponseEntity<ErroResponse> criarResposta(
+            HttpStatus status,
+            String mensagem,
+            String path,
+            List<String> detalhes,
+            HttpHeaders headers
+    ) {
         ErroResponse erro = new ErroResponse(
                 LocalDateTime.now(),
                 status.value(),
@@ -165,6 +186,6 @@ public class GlobalExceptionHandler {
                 detalhes
         );
 
-        return ResponseEntity.status(status).body(erro);
+        return ResponseEntity.status(status).headers(headers).body(erro);
     }
 }
