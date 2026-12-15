@@ -5,6 +5,7 @@ import br.com.devsombrero.dfponto.srv.empresa.domain.exception.EntidadeNotFoundE
 import br.com.devsombrero.dfponto.srv.empresa.domain.exception.EntidadeUnprocessableException;
 import br.com.devsombrero.dfponto.srv.empresa.domain.exception.RequisicaoInvalidaException;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -113,6 +114,19 @@ public class GlobalExceptionHandler {
         return criarResposta(
                 HttpStatus.BAD_REQUEST,
                 "Corpo da requisição ausente ou malformado",
+                request.getRequestURI(),
+                List.of()
+        );
+    }
+
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity<ErroResponse> handleDuplicateKey(
+            DuplicateKeyException exception,
+            HttpServletRequest request
+    ) {
+        return criarResposta(
+                HttpStatus.UNPROCESSABLE_CONTENT,
+                "Já existe uma empresa cadastrada com o CNPJ informado",
                 request.getRequestURI(),
                 List.of()
         );

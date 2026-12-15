@@ -10,6 +10,7 @@ import br.com.devsombrero.dfponto.srv.empresa.domain.model.Empresa;
 import br.com.devsombrero.dfponto.srv.empresa.domain.model.Paginado;
 import br.com.devsombrero.dfponto.srv.empresa.domain.service.EmpresaService;
 import br.com.devsombrero.dfponto.srv.empresa.support.EmpresaFixture;
+import org.springframework.dao.DuplicateKeyException;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -251,5 +252,16 @@ class EmpresaControllerTest {
                 )));
 
         verifyNoInteractions(empresaService);
+    }
+
+    @Test
+    void cnpjDuplicadoNoIndiceDeveRetornar422() throws Exception {
+        when(empresaService.cadastrar(any())).thenThrow(new DuplicateKeyException("E11000 duplicate key"));
+
+        mockMvc.perform(post(URL)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(EmpresaFixture.jsonValido()))
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.mensagem").value("Já existe uma empresa cadastrada com o CNPJ informado"));
     }
 }

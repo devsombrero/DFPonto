@@ -7,6 +7,9 @@ spring:
   mongodb:
     uri: ${MONGODB_URI:mongodb://admin:admin@localhost:27017}
     database: mgodfempresa001
+  data:
+    mongodb:
+      auto-index-creation: true
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:

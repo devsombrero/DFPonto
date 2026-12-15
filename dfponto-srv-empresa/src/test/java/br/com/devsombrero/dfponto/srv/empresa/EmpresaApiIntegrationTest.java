@@ -10,6 +10,8 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.junit.jupiter.api.BeforeEach;
+import br.com.devsombrero.dfponto.srv.empresa.adapter.out.persistence.empresa.EmpresaDocument;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -49,6 +51,9 @@ class EmpresaApiIntegrationTest {
 
     @Autowired
     private EmpresaMongoRepository repository;
+
+    @Autowired
+    private MongoTemplate mongoTemplate;
 
     @Autowired
     private KafkaTemplate<String, String> kafkaTemplate;
@@ -158,5 +163,14 @@ class EmpresaApiIntegrationTest {
             }
         }
         return tipos;
+    }
+
+    @Test
+    void indiceUnicoDeCnpjDeveSerCriado() {
+        assertThat(mongoTemplate.indexOps(EmpresaDocument.class).getIndexInfo())
+                .anySatisfy(indice -> {
+                    assertThat(indice.isUnique()).isTrue();
+                    assertThat(indice.getIndexFields()).anySatisfy(campo -> assertThat(campo.getKey()).isEqualTo("cnpj"));
+                });
     }
 }
