@@ -21,10 +21,15 @@ public record BuscarColaboradorRequest(
                 tenantId,
                 colaboradorId,
                 nome,
-                cpf == null || cpf.isBlank() ? null : new Cpf(Cpf.normalizar(cpf)),
+                cpf == null || cpf.isBlank() ? null : new Cpf(cpfParaBusca(cpf)),
                 rg == null || rg.isBlank() ? null : new Rg(rg),
                 pagina == null ? 0 : pagina,
                 tamanho == null ? 10 : tamanho
         );
+    }
+
+    private static String cpfParaBusca(String cpf) {
+        String digitos = Cpf.normalizar(cpf);
+        return digitos.isEmpty() ? cpf.trim() : digitos;
     }
 }

@@ -104,9 +104,10 @@ class ColaboradorControllerTest {
         mockMvc.perform(get(URL).param("cpf", " ").param("rg", " "))
                 .andExpect(status().isOk());
         mockMvc.perform(get(URL)).andExpect(status().isOk());
+        mockMvc.perform(get(URL).param("cpf", " abc ")).andExpect(status().isOk());
 
         ArgumentCaptor<RequisicaoFiltroColaborador> filtro = ArgumentCaptor.forClass(RequisicaoFiltroColaborador.class);
-        verify(service, org.mockito.Mockito.times(3)).buscarPorFiltros(filtro.capture());
+        verify(service, org.mockito.Mockito.times(4)).buscarPorFiltros(filtro.capture());
         assertThat(filtro.getAllValues().get(0).cpf().getCpf()).isEqualTo(TrabalhadorFixture.CPF);
         assertThat(filtro.getAllValues().get(0).rg().getNumero()).isEqualTo("123");
         assertThat(filtro.getAllValues().get(0).pagina()).isEqualTo(1);
@@ -115,6 +116,7 @@ class ColaboradorControllerTest {
         assertThat(filtro.getAllValues().get(1).rg()).isNull();
         assertThat(filtro.getAllValues().get(2).pagina()).isZero();
         assertThat(filtro.getAllValues().get(2).tamanho()).isEqualTo(10);
+        assertThat(filtro.getAllValues().get(3).cpf().getCpf()).isEqualTo("abc");
     }
 
     @Test
