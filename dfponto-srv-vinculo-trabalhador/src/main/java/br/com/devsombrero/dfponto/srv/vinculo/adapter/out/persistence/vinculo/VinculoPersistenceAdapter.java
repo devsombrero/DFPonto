@@ -23,7 +23,7 @@ public class VinculoPersistenceAdapter implements VinculoPersistenceOutputPort {
     @Override
     public Paginado<Vinculo> buscarPaginado(int tamanhoPagina, int paginaAtual) {
         Page<VinculoDocument> page = repository.findAll(
-                PageRequest.of(paginaAtual, tamanhoPagina, Sort.by("dataAdmissao").descending())
+                PageRequest.of(paginaAtual, tamanhoPagina, Sort.by("dataAdmissao").descending().and(Sort.by("id")))
         );
         return new Paginado<>(
                 page.getContent().stream().map(VinculoDocument::toDomain).toList(),

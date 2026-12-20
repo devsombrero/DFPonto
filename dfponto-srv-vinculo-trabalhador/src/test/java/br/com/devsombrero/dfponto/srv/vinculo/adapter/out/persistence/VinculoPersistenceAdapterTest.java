@@ -53,7 +53,7 @@ class VinculoPersistenceAdapterTest {
 
     @Test
     void buscarPaginadoDeveOrdenarPorAdmissao() {
-        Pageable pageable = PageRequest.of(1, 2, Sort.by("dataAdmissao").descending());
+        Pageable pageable = PageRequest.of(1, 2, Sort.by("dataAdmissao").descending().and(Sort.by("id")));
         when(repository.findAll(pageable)).thenReturn(new PageImpl<>(List.of(document), pageable, 3));
 
         Paginado<Vinculo> resultado = adapter().buscarPaginado(2, 1);
