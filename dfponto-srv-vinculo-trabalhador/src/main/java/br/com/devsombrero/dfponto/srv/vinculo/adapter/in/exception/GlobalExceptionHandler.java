@@ -6,6 +6,7 @@ import br.com.devsombrero.dfponto.srv.vinculo.domain.exception.EntidadeUnprocess
 import br.com.devsombrero.dfponto.srv.vinculo.domain.exception.RequisicaoInvalidaException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import br.com.devsombrero.dfponto.srv.vinculo.adapter.out.persistence.vinculo.VinculoDocument;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -128,9 +129,13 @@ public class GlobalExceptionHandler {
             DuplicateKeyException exception,
             HttpServletRequest request
     ) {
+        String mensagem = String.valueOf(exception.getMessage()).contains(VinculoDocument.INDICE_VINCULO_ATIVO)
+                ? "O trabalhador já possui um vínculo ATIVO nesta empresa"
+                : "Já existe um vínculo com a matrícula informada nesta empresa";
+
         return criarResposta(
                 HttpStatus.UNPROCESSABLE_CONTENT,
-                "Já existe um vínculo com a matrícula informada nesta empresa",
+                mensagem,
                 request.getRequestURI(),
                 List.of()
         );

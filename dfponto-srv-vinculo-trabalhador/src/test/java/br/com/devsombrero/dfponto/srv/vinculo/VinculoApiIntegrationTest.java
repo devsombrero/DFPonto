@@ -148,7 +148,13 @@ class VinculoApiIntegrationTest {
     }
 
     @Test
-    void indiceUnicoDeMatriculaPorEmpresaDeveSerCriado() {
+    void indicesUnicosDevemSerCriados() {
+        assertThat(mongoTemplate.indexOps(VinculoDocument.class).getIndexInfo())
+                .anySatisfy(indice -> {
+                    assertThat(indice.getName()).isEqualTo(VinculoDocument.INDICE_VINCULO_ATIVO);
+                    assertThat(indice.isUnique()).isTrue();
+                    assertThat(indice.getPartialFilterExpression()).contains("ATIVO");
+                });
         assertThat(mongoTemplate.indexOps(VinculoDocument.class).getIndexInfo())
                 .anySatisfy(indice -> {
                     assertThat(indice.getName()).isEqualTo("uk_vinculo_empresa_matricula");

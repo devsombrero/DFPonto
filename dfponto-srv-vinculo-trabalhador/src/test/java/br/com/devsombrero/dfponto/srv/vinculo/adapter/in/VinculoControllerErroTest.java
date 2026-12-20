@@ -107,6 +107,15 @@ class VinculoControllerErroTest {
     }
 
     @Test
+    void vinculoAtivoDuplicadoNoIndiceDeveRetornar422() throws Exception {
+        when(vinculoService.cadastrar(any())).thenThrow(
+                new DuplicateKeyException("E11000 duplicate key index: uk_vinculo_trabalhador_empresa_ativo"));
+        mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(VinculoFixture.jsonValido()))
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.mensagem").value("O trabalhador já possui um vínculo ATIVO nesta empresa"));
+    }
+
+    @Test
     void errosDoSpringEInesperadosDevemManterStatus() throws Exception {
         doThrow(new IllegalStateException("falha")).when(vinculoService).apagar(ID);
         mockMvc.perform(delete(URL + "/{id}", ID))

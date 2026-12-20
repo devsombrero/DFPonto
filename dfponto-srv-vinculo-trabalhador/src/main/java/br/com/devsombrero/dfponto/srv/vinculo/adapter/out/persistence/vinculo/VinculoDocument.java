@@ -15,7 +15,12 @@ import java.time.LocalDateTime;
 
 @Document("vinculos")
 @CompoundIndex(name = "uk_vinculo_empresa_matricula", def = "{'empresaId': 1, 'matricula': 1}", unique = true)
-@CompoundIndex(name = "idx_vinculo_trabalhador_empresa_status", def = "{'trabalhadorId': 1, 'empresaId': 1, 'status': 1}")
+@CompoundIndex(
+        name = VinculoDocument.INDICE_VINCULO_ATIVO,
+        def = "{'trabalhadorId': 1, 'empresaId': 1}",
+        unique = true,
+        partialFilter = "{'status': 'ATIVO'}"
+)
 public record VinculoDocument(
         @Id
         String id,
@@ -37,6 +42,8 @@ public record VinculoDocument(
         @LastModifiedDate
         LocalDateTime dataAtualizacao
 ) {
+
+    public static final String INDICE_VINCULO_ATIVO = "uk_vinculo_trabalhador_empresa_ativo";
 
     public static VinculoDocument fromDomain(Vinculo vinculo) {
         return new VinculoDocument(
