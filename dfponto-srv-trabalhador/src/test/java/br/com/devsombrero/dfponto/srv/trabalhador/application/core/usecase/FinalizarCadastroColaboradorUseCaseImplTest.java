@@ -13,6 +13,7 @@ import br.com.devsombrero.dfponto.srv.trabalhador.application.core.domain.except
 import br.com.devsombrero.dfponto.srv.trabalhador.application.core.domain.model.CadastroColaborador;
 import br.com.devsombrero.dfponto.srv.trabalhador.application.core.domain.model.Colaborador;
 import br.com.devsombrero.dfponto.srv.trabalhador.application.core.domain.vo.Cpf;
+import br.com.devsombrero.dfponto.srv.trabalhador.application.core.domain.vo.PisPasep;
 import br.com.devsombrero.dfponto.srv.trabalhador.application.port.output.CadastroColaboradorGateway;
 import br.com.devsombrero.dfponto.srv.trabalhador.application.port.output.ColaboradorGateway;
 import br.com.devsombrero.dfponto.srv.trabalhador.application.port.output.EventoOutputPort;
@@ -122,5 +123,44 @@ class FinalizarCadastroColaboradorUseCaseImplTest {
                 .isInstanceOf(EntidadeNotFoundException.class);
         assertThatThrownBy(() -> useCase.finalizarCadastro(null))
                 .isInstanceOf(RequisicaoInvalidaException.class);
+    }
+
+    @Test
+    void documentosDoRascunhoDevemSerRevalidadosENormalizados() {
+        cadastro.getColaborador().setCpf(new Cpf("529.982.247-25"));
+        cadastro.getColaborador().setPisPasep(new PisPasep("120.34567.89-9"));
+        when(cadastroGateway.buscarPorId(ID)).thenReturn(Optional.of(cadastro));
+        when(colaboradorGateway.salvar(cadastro.getColaborador())).thenReturn(cadastro.getColaborador());
+
+        useCase.finalizarCadastro(new RequisicaoFinalizacaoCadastro(ID, null));
+
+        assertThat(cadastro.getColaborador().getCpf().getCpf()).isEqualTo(TrabalhadorFixture.CPF);
+        assertThat(cadastro.getColaborador().getPisPasep().getPisPasep()).isEqualTo(TrabalhadorFixture.PIS);
+        verify(colaboradorGateway).existePorCpf(TrabalhadorFixture.CPF);
+    }
+
+    @Test
+    void pisVazioNoRascunhoDeveSerIgnorado() {
+        cadastro.getColaborador().setPisPasep(new PisPasep(" "));
+        when(cadastroGateway.buscarPorId(ID)).thenReturn(Optional.of(cadastro));
+        when(colaboradorGateway.salvar(cadastro.getColaborador())).thenReturn(cadastro.getColaborador());
+
+        useCase.finalizarCadastro(new RequisicaoFinalizacaoCadastro(ID, null));
+
+        assertThat(cadastro.getColaborador().getPisPasep().getPisPasep()).isEqualTo(" ");
+    }
+
+    @Test
+    void documentosInvalidosNoRascunhoDevemLancar400() {
+        when(cadastroGateway.buscarPorId(ID)).thenReturn(Optional.of(cadastro));
+        cadastro.getColaborador().setPisPasep(new PisPasep("123"));
+
+        assertThatThrownBy(() -> useCase.finalizarCadastro(new RequisicaoFinalizacaoCadastro(ID, null)))
+                .isInstanceOf(RequisicaoInvalidaException.class).hasMessage("PIS/PASEP inválido: 123");
+
+        cadastro.getColaborador().setCpf(new Cpf("11111111111"));
+        assertThatThrownBy(() -> useCase.finalizarCadastro(new RequisicaoFinalizacaoCadastro(ID, null)))
+                .isInstanceOf(RequisicaoInvalidaException.class).hasMessage("CPF inválido: 11111111111");
+        verify(colaboradorGateway, never()).salvar(any());
     }
 }

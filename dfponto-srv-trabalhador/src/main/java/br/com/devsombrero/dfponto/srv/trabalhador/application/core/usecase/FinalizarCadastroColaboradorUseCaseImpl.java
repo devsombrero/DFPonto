@@ -67,6 +67,11 @@ public class FinalizarCadastroColaboradorUseCaseImpl
             );
         }
 
+        pendente.setCpf(pendente.getCpf().validado());
+        if (pendente.getPisPasep() != null && pendente.getPisPasep().informado()) {
+            pendente.setPisPasep(pendente.getPisPasep().validado());
+        }
+
         if (colaboradorGateway.existePorCpf(pendente.getCpf().getCpf())) {
             throw new EntidadeUnprocessableException(
                     "Já existe um colaborador cadastrado com o CPF: " + pendente.getCpf().getCpf()
