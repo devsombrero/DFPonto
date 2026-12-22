@@ -20,6 +20,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -99,7 +100,7 @@ public class ReplicaKafkaListener {
                 return;
             }
             String dataHora = texto(dados, "dataHora");
-            MarcacaoReplica marcacao = new MarcacaoReplica(id, texto(dados, "vinculoId"), LocalDateTime.parse(dataHora));
+            MarcacaoReplica marcacao = new MarcacaoReplica(id, texto(dados, "vinculoId"), LocalDateTime.parse(dataHora).truncatedTo(ChronoUnit.MINUTES));
             if (tipo.equals("MARCACAO_REGISTRADA") && "VALIDA".equals(dados.path("status").asString(""))) {
                 sincronizar.registrarMarcacao(marcacao);
             } else {

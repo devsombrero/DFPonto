@@ -55,7 +55,7 @@ class ReplicaKafkaListenerEventosTest {
     @Test
     void eventosDeMarcacaoDevemManterSomenteAsValidas() {
         MarcacaoReplica marcacao = new MarcacaoReplica("m", "v", LocalDateTime.of(2026, 1, 12, 8, 0));
-        String valida = "{\"vinculoId\":\"v\",\"dataHora\":\"2026-01-12T08:00:00\",\"status\":\"VALIDA\"}";
+        String valida = "{\"vinculoId\":\"v\",\"dataHora\":\"2026-01-12T08:00:59\",\"status\":\"VALIDA\"}";
         String desconsiderada = "{\"vinculoId\":\"v\",\"dataHora\":\"2026-01-12T08:00\",\"status\":\"DESCONSIDERADA\"}";
         listener().consumirMarcacao(evento("MARCACAO_REGISTRADA", "m", valida));
         listener().consumirMarcacao(evento("MARCACAO_REGISTRADA", "m", desconsiderada));
