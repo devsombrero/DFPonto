@@ -47,6 +47,14 @@ class DiaJornadaTest {
     }
 
     @Test
+    void horariosComSegundosDevemSerRecusados() {
+        falha(dia(MONDAY, "08:00", null, null, "12:00:30"),
+                "Os horários devem ser informados em horas e minutos, sem segundos");
+        falha(dia(MONDAY, "08:00", null, null, "12:00:00.5"),
+                "Os horários devem ser informados em horas e minutos, sem segundos");
+    }
+
+    @Test
     void diaDeTrabalhoExigeEntradaESaida() {
         String mensagem = "Entrada e saída são obrigatórias em dia de trabalho";
         falha(dia(MONDAY, null, null, null, "12:00"), mensagem);

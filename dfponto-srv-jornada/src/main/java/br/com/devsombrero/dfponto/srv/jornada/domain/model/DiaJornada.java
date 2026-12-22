@@ -44,6 +44,9 @@ public record DiaJornada(
         if (entrada == null || saida == null) {
             throw erro("Entrada e saída são obrigatórias em dia de trabalho");
         }
+        if (horarios().anyMatch(horario -> horario.getSecond() != 0 || horario.getNano() != 0)) {
+            throw erro("Os horários devem ser informados em horas e minutos, sem segundos");
+        }
         if ((saidaIntervalo == null) != (retornoIntervalo == null)) {
             throw erro("Saída e retorno do intervalo devem ser informados juntos");
         }
