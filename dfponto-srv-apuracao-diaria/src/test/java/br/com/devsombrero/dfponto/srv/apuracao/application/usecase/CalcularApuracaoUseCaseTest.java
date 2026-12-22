@@ -72,6 +72,16 @@ class CalcularApuracaoUseCaseTest {
     }
 
     @Test
+    void calcularDiaDeveApurarTodosOsVinculos() {
+        cenarioCompleto();
+        when(replicas.listarVinculos()).thenReturn(List.of(VINCULO_ID, "sem"));
+        when(replicas.buscarVinculo("sem")).thenReturn(Optional.empty());
+
+        assertThat(useCase().calcularDia(DATA)).singleElement()
+                .satisfies(retorno -> assertThat(retorno.vinculoId()).isEqualTo(VINCULO_ID));
+    }
+
+    @Test
     void dataFuturaNaoDeveSerApurada() {
         assertThat(useCase().calcular(VINCULO_ID, HOJE.plusDays(1))).isEmpty();
         verifyNoInteractions(replicas, persistence, evento);

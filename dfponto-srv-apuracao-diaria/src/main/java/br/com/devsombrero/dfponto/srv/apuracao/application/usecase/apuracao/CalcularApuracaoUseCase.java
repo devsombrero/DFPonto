@@ -89,6 +89,14 @@ public class CalcularApuracaoUseCase implements CalcularApuracaoInputPort {
     }
 
     @Override
+    public List<RetornoApuracao> calcularDia(LocalDate data) {
+        return replicas.listarVinculos().stream()
+                .map(vinculoId -> calcular(vinculoId, data))
+                .flatMap(Optional::stream)
+                .toList();
+    }
+
+    @Override
     public List<RetornoApuracao> calcularPeriodo(String vinculoId, LocalDate dataInicio, LocalDate dataFim) {
         LocalDate hoje = LocalDate.now(clock);
         LocalDate limite = dataFim == null || dataFim.isAfter(hoje) ? hoje : dataFim;

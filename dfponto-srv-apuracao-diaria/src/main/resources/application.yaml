@@ -21,6 +21,8 @@ spring:
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
 dfponto:
+  apuracao:
+    cron: "0 30 0 * * *"
   kafka:
     topico: apuracao.eventos
     consumo:

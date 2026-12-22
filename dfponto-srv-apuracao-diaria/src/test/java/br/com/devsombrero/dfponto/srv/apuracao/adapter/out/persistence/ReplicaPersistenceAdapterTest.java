@@ -51,6 +51,8 @@ class ReplicaPersistenceAdapterTest {
         when(jornadas.findById("j")).thenReturn(Optional.of(JornadaReplicaDocument.fromDomain(ApuracaoFixture.jornada())));
 
         assertThat(adapter().buscarVinculo(VINCULO_ID)).contains(ApuracaoFixture.vinculo());
+        when(vinculos.findAll()).thenReturn(List.of(VinculoReplicaDocument.fromDomain(ApuracaoFixture.vinculo())));
+        assertThat(adapter().listarVinculos()).containsExactly(VINCULO_ID);
         assertThat(adapter().buscarJornada("j")).contains(ApuracaoFixture.jornada());
         adapter().salvarVinculo(ApuracaoFixture.vinculo());
         adapter().removerVinculo("v");

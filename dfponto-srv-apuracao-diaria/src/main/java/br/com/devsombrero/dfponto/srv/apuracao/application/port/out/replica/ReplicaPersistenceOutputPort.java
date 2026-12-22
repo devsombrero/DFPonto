@@ -16,6 +16,8 @@ public interface ReplicaPersistenceOutputPort {
 
     Optional<VinculoReplica> buscarVinculo(String id);
 
+    List<String> listarVinculos();
+
     void salvarVinculo(VinculoReplica vinculo);
 
     void removerVinculo(String id);

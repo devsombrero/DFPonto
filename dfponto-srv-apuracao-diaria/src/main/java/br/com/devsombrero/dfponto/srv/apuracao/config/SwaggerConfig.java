@@ -40,7 +40,9 @@ public class SwaggerConfig {
                                 ## Recálculo automático
 
                                 Eventos de marcação, escala, afastamento e férias recalculam os dias afetados.
-                                O reprocessamento manual aceita no máximo 62 dias.
+                                Todo dia às 00:30 o dia anterior é apurado para todos os vínculos, registrando
+                                as faltas de quem não bateu ponto. Um dia que perde a escala vigente tem a apuração
+                                removida (APURACAO_REMOVIDA). O reprocessamento manual aceita no máximo 62 dias.
 
                                 ## Kafka
 

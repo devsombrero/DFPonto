@@ -11,4 +11,6 @@ public interface CalcularApuracaoInputPort {
     Optional<RetornoApuracao> calcular(String vinculoId, LocalDate data);
 
     List<RetornoApuracao> calcularPeriodo(String vinculoId, LocalDate dataInicio, LocalDate dataFim);
+
+    List<RetornoApuracao> calcularDia(LocalDate data);
 }

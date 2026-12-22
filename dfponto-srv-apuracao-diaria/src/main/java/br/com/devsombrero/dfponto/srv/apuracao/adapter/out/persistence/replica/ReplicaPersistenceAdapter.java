@@ -31,6 +31,11 @@ public class ReplicaPersistenceAdapter implements ReplicaPersistenceOutputPort {
     }
 
     @Override
+    public List<String> listarVinculos() {
+        return vinculos.findAll().stream().map(VinculoReplicaDocument::id).toList();
+    }
+
+    @Override
     public void salvarVinculo(VinculoReplica vinculo) {
         vinculos.save(VinculoReplicaDocument.fromDomain(vinculo));
     }
