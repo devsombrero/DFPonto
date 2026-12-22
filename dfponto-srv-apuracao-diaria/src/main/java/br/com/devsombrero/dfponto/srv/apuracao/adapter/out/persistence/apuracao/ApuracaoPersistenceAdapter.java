@@ -55,4 +55,9 @@ public class ApuracaoPersistenceAdapter implements ApuracaoPersistenceOutputPort
     public ApuracaoDiaria salvar(ApuracaoDiaria apuracao) {
         return repository.save(ApuracaoDocument.fromDomain(apuracao)).toDomain();
     }
+
+    @Override
+    public void remover(String id) {
+        repository.deleteById(id);
+    }
 }

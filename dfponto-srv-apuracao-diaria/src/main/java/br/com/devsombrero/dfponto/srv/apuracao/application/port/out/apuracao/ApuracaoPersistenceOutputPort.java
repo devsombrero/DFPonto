@@ -21,4 +21,6 @@ public interface ApuracaoPersistenceOutputPort {
     );
 
     ApuracaoDiaria salvar(ApuracaoDiaria apuracao);
+
+    void remover(String id);
 }

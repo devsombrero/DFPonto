@@ -28,6 +28,7 @@ import static br.com.devsombrero.dfponto.srv.apuracao.support.ApuracaoFixture.HO
 import static br.com.devsombrero.dfponto.srv.apuracao.support.ApuracaoFixture.VINCULO_ID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -93,7 +94,23 @@ class CalcularApuracaoUseCaseTest {
         assertThat(useCase().calcular(VINCULO_ID, DATA)).isEmpty();
         assertThat(useCase().calcular(VINCULO_ID, DATA.plusDays(1))).isEmpty();
         assertThat(useCase().calcular(VINCULO_ID, DATA.plusDays(1))).isEmpty();
-        verifyNoInteractions(persistence, evento);
+        verify(persistence, never()).remover(any());
+        verifyNoInteractions(evento);
+    }
+
+    @Test
+    void diaQuePerdeuAEscalaDeveTerAApuracaoRemovida() {
+        when(replicas.buscarVinculo(VINCULO_ID)).thenReturn(Optional.of(ApuracaoFixture.vinculo()));
+        when(replicas.buscarEscalaVigente(VINCULO_ID, DATA)).thenReturn(Optional.empty());
+        when(persistence.buscarPorId(ApuracaoFixture.ID)).thenReturn(Optional.of(ApuracaoFixture.apuracao()));
+
+        assertThat(useCase().calcular(VINCULO_ID, DATA)).isEmpty();
+
+        verify(persistence).remover(ApuracaoFixture.ID);
+        ArgumentCaptor<Evento<?>> publicado = ArgumentCaptor.forClass(Evento.class);
+        verify(evento).publicar(publicado.capture());
+        assertThat(publicado.getValue().tipo()).isEqualTo(TipoEventoApuracao.APURACAO_REMOVIDA);
+        assertThat(publicado.getValue().dados()).isEqualTo(ApuracaoFixture.retornoApuracao());
     }
 
     @Test

@@ -53,14 +53,25 @@ class SincronizarReplicasUseCaseTest {
         useCase().removerVinculo("v");
         useCase().atualizarJornada(ApuracaoFixture.jornada());
         useCase().removerJornada("j");
-        useCase().removerEscala("e");
 
         verify(replicas).salvarVinculo(ApuracaoFixture.vinculo());
         verify(replicas).removerVinculo("v");
         verify(replicas).salvarJornada(ApuracaoFixture.jornada());
         verify(replicas).removerJornada("j");
-        verify(replicas).removerEscala("e");
         verifyNoInteractions(calcular);
+    }
+
+    @Test
+    void escalaRemovidaDeveRecalcularSeuPeriodo() {
+        when(replicas.buscarEscala("e")).thenReturn(Optional.of(escala(D5, D31)));
+        when(replicas.buscarEscala("x")).thenReturn(Optional.empty());
+
+        useCase().removerEscala("e");
+        useCase().removerEscala("x");
+
+        verify(replicas).removerEscala("e");
+        verify(replicas).removerEscala("x");
+        verify(calcular).calcularPeriodo(VINCULO_ID, D5, D31);
     }
 
     @Test

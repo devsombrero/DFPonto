@@ -22,6 +22,7 @@ import static br.com.devsombrero.dfponto.srv.apuracao.support.ApuracaoFixture.HO
 import static br.com.devsombrero.dfponto.srv.apuracao.support.ApuracaoFixture.VINCULO_ID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -47,5 +48,7 @@ class ApuracaoPersistenceAdapterTest {
         assertThat(resultado.conteudo()).containsExactly(apuracao);
         assertThat(resultado.totalElementos()).isEqualTo(1L);
         assertThat(adapter.salvar(apuracao)).isEqualTo(apuracao);
+        adapter.remover(ApuracaoFixture.ID);
+        verify(repository).deleteById(ApuracaoFixture.ID);
     }
 }

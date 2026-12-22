@@ -11,6 +11,7 @@ import br.com.devsombrero.dfponto.srv.apuracao.domain.model.VinculoReplica;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 @Component
 public class SincronizarReplicasUseCase implements SincronizarReplicasInputPort {
@@ -61,7 +62,10 @@ public class SincronizarReplicasUseCase implements SincronizarReplicasInputPort 
 
     @Override
     public void removerEscala(String id) {
+        Optional<EscalaReplica> anterior = replicas.buscarEscala(id);
         replicas.removerEscala(id);
+        anterior.ifPresent(escala ->
+                calcularApuracaoInputPort.calcularPeriodo(escala.vinculoId(), escala.dataInicio(), escala.dataFim()));
     }
 
     @Override

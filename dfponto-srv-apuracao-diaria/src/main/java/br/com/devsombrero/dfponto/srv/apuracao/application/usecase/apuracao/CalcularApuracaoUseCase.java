@@ -11,6 +11,7 @@ import br.com.devsombrero.dfponto.srv.apuracao.domain.event.Evento;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.event.TipoEventoApuracao;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.mapper.ApuracaoMapper;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.model.CalculadoraApuracao;
+import br.com.devsombrero.dfponto.srv.apuracao.domain.model.ApuracaoDiaria;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.model.DiaJornadaReplica;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.model.JornadaReplica;
 import org.springframework.stereotype.Component;
@@ -57,6 +58,7 @@ public class CalcularApuracaoUseCase implements CalcularApuracaoInputPort {
         Optional<DiaJornadaReplica> dia = jornada.flatMap(j -> j.dia(data.getDayOfWeek()));
         if (dia.isEmpty()) {
             logger.debug(getClass(), "Dia sem escala vigente não apurado: " + vinculoId + " " + data);
+            removerApuracaoExistente(vinculoId, data);
             return Optional.empty();
         }
         RetornoApuracao retorno = ApuracaoMapper.toResponse(apuracaoPersistenceOutputPort.salvar(
@@ -74,6 +76,16 @@ public class CalcularApuracaoUseCase implements CalcularApuracaoInputPort {
         eventoOutputPort.publicar(Evento.de(TipoEventoApuracao.APURACAO_CALCULADA, retorno.id(), retorno));
         logger.info(getClass(), "Apuração calculada: " + retorno.id());
         return Optional.of(retorno);
+    }
+
+    private void removerApuracaoExistente(String vinculoId, LocalDate data) {
+        String id = ApuracaoDiaria.idPara(vinculoId, data);
+        apuracaoPersistenceOutputPort.buscarPorId(id).ifPresent(antiga -> {
+            apuracaoPersistenceOutputPort.remover(id);
+            eventoOutputPort.publicar(Evento.de(
+                    TipoEventoApuracao.APURACAO_REMOVIDA, id, ApuracaoMapper.toResponse(antiga)));
+            logger.info(getClass(), "Apuração removida, dia sem escala vigente: " + id);
+        });
     }
 
     @Override
