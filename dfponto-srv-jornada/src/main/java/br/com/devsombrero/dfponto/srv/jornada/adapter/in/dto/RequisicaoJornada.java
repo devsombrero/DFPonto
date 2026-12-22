@@ -26,8 +26,7 @@ public record RequisicaoJornada(
         @Schema(description = "Os 7 dias da semana. Na atualização, substitui a semana inteira.")
         @NotNull(groups = Cadastro.class, message = "Dias da semana são obrigatórios")
         @Size(min = 7, max = 7, message = "Informe os 7 dias da semana")
-        @Valid
-        List<RequisicaoDiaJornada> dias
+        List<@NotNull(message = "Dia da semana não pode ser nulo") @Valid RequisicaoDiaJornada> dias
 ) {
     public Jornada toDomain() {
         return new Jornada(

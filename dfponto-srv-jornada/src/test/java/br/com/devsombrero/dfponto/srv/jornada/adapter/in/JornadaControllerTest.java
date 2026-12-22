@@ -23,6 +23,8 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItems;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -125,6 +127,17 @@ class JornadaControllerTest {
                         "dias[0].diaSemana: Dia da semana é obrigatório",
                         "dias[0].folga: Informe se o dia é de folga"
                 )));
+
+        verifyNoInteractions(jornadaService);
+    }
+
+    @Test
+    void diaNuloDeveRetornar400() throws Exception {
+        mockMvc.perform(patch(URL + "/{id}", "x")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"dias\": [null]}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detalhes", hasItem(containsString("Dia da semana não pode ser nulo"))));
 
         verifyNoInteractions(jornadaService);
     }
