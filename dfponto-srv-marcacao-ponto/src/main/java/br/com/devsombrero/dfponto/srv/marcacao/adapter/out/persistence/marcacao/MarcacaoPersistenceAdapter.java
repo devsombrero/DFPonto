@@ -2,7 +2,7 @@ package br.com.devsombrero.dfponto.srv.marcacao.adapter.out.persistence.marcacao
 
 import br.com.devsombrero.dfponto.srv.marcacao.application.port.out.marcacao.MarcacaoPersistenceOutputPort;
 import br.com.devsombrero.dfponto.srv.marcacao.domain.enumerator.StatusMarcacao;
-import br.com.devsombrero.dfponto.srv.marcacao.domain.exception.EntidadeNotFoundException;
+import br.com.devsombrero.dfponto.srv.marcacao.domain.exception.EntidadeUnprocessableException;
 import br.com.devsombrero.dfponto.srv.marcacao.domain.model.Marcacao;
 import br.com.devsombrero.dfponto.srv.marcacao.domain.model.Paginado;
 import lombok.RequiredArgsConstructor;
@@ -67,8 +67,9 @@ public class MarcacaoPersistenceAdapter implements MarcacaoPersistenceOutputPort
 
     @Override
     public Marcacao desconsiderar(String id, Marcacao marcacao) {
-        MarcacaoDocument document = repository.findById(id)
-                .orElseThrow(() -> new EntidadeNotFoundException("Marcação não encontrada: " + id));
-        return MarcacaoDocument.toDomain(repository.save(document.desconsiderar(marcacao)));
+        if (repository.desconsiderarSeValida(id, marcacao.motivoDesconsideracao()) == 0) {
+            throw new EntidadeUnprocessableException("A marcação já foi desconsiderada");
+        }
+        return marcacao;
     }
 }

@@ -62,9 +62,4 @@ public record MarcacaoDocument(
                 document.dataRegistro()
         );
     }
-
-    public MarcacaoDocument desconsiderar(Marcacao marcacao) {
-        return new MarcacaoDocument(id, vinculoId, dataHora, origem, nsr, marcacao.status(),
-                justificativa, marcacao.motivoDesconsideracao(), dataRegistro);
-    }
 }

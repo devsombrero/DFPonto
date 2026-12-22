@@ -7,7 +7,7 @@ import br.com.devsombrero.dfponto.srv.marcacao.adapter.out.persistence.vinculo.V
 import br.com.devsombrero.dfponto.srv.marcacao.adapter.out.persistence.vinculo.VinculoReplicaMongoRepository;
 import br.com.devsombrero.dfponto.srv.marcacao.adapter.out.persistence.vinculo.VinculoReplicaPersistenceAdapter;
 import br.com.devsombrero.dfponto.srv.marcacao.domain.enumerator.StatusMarcacao;
-import br.com.devsombrero.dfponto.srv.marcacao.domain.exception.EntidadeNotFoundException;
+import br.com.devsombrero.dfponto.srv.marcacao.domain.exception.EntidadeUnprocessableException;
 import br.com.devsombrero.dfponto.srv.marcacao.domain.model.Marcacao;
 import br.com.devsombrero.dfponto.srv.marcacao.domain.model.Paginado;
 import br.com.devsombrero.dfponto.srv.marcacao.support.MarcacaoFixture;
@@ -74,17 +74,16 @@ class MarcacaoPersistenceAdapterTest {
     @Test
     void salvarEDesconsiderarDevemPersistir() {
         when(repository.save(any())).thenAnswer(inv -> inv.getArgument(0));
-        when(repository.findById(ID)).thenReturn(Optional.of(document));
-        when(repository.findById("x")).thenReturn(Optional.empty());
+        when(repository.desconsiderarSeValida(ID, "Duplicada")).thenReturn(1L);
+        when(repository.desconsiderarSeValida("x", "Duplicada")).thenReturn(0L);
 
         assertThat(adapter().salvar(MarcacaoFixture.marcacaoSalva())).isEqualTo(MarcacaoFixture.marcacaoSalva());
         Marcacao alterada = new Marcacao(ID, "outro", LocalDateTime.now(), null, 9L,
                 StatusMarcacao.DESCONSIDERADA, "x", "Duplicada", null);
-        Marcacao desconsiderada = adapter().desconsiderar(ID, alterada);
-        assertThat(desconsiderada).isEqualTo(MarcacaoFixture.marcacaoSalva().desconsiderada("Duplicada"));
+        assertThat(adapter().desconsiderar(ID, alterada)).isEqualTo(alterada);
         assertThatThrownBy(() -> adapter().desconsiderar("x", alterada))
-                .isInstanceOf(EntidadeNotFoundException.class)
-                .hasMessage("Marcação não encontrada: x");
+                .isInstanceOf(EntidadeUnprocessableException.class)
+                .hasMessage("A marcação já foi desconsiderada");
     }
 
     @Test
