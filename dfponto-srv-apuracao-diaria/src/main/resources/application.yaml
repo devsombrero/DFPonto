@@ -1,0 +1,40 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: dfponto-srv-apuracao-diaria
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://admin:admin@localhost:27017}
+    database: mgodfapuracao001
+  data:
+    mongodb:
+      auto-index-creation: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+dfponto:
+  kafka:
+    topico: apuracao.eventos
+    consumo:
+      vinculo: vinculo.eventos
+      jornada: jornada.eventos
+      escala: escala.eventos
+      marcacao: marcacao.eventos
+      afastamento: afastamento.eventos
+      ferias: ferias.eventos
+
+logging:
+  level:
+    root: INFO
+    br.com.devsombrero.dfponto: INFO
+    org.springframework: WARN
+    org.mongodb.driver: WARN
+    org.apache.kafka: WARN
