@@ -56,6 +56,30 @@ class AtualizarEscalaUseCaseTest {
         when(persistence.buscarPorId(ID)).thenReturn(Optional.of(EscalaFixture.escalaSalva()));
     }
 
+    private void vinculoAtivo() {
+        when(referencias.buscar(TipoReferencia.VINCULO, EscalaFixture.VINCULO_ID))
+                .thenReturn(Optional.of(new Referencia(TipoReferencia.VINCULO, EscalaFixture.VINCULO_ID, "M1", true)));
+    }
+
+    @Test
+    void vinculoInativoSoPermiteEncerrarEscala() {
+        when(persistence.buscarPorId(ID)).thenReturn(Optional.of(EscalaFixture.escala(ID, EscalaFixture.INICIO, FIM)));
+        when(persistence.buscarPorVinculoId(EscalaFixture.VINCULO_ID)).thenReturn(List.of());
+        when(persistence.atualizar(eq(ID), any())).thenAnswer(inv -> inv.getArgument(1));
+
+        assertThat(useCase().atualizar(ID, EscalaFixture.alteracao(null, null, FIM.minusDays(10))).dataFim())
+                .isEqualTo(FIM.minusDays(10));
+        verifyNoInteractions(referencias);
+
+        String mensagem = "Vínculo não encontrado ou inativo: " + EscalaFixture.VINCULO_ID;
+        assertThatThrownBy(() -> useCase().atualizar(ID, EscalaFixture.alteracao(null, null, FIM.plusDays(10))))
+                .isInstanceOf(EntidadeUnprocessableException.class).hasMessage(mensagem);
+        assertThatThrownBy(() -> useCase().atualizar(ID, EscalaFixture.alteracao(null, EscalaFixture.INICIO.plusDays(1), null)))
+                .isInstanceOf(EntidadeUnprocessableException.class).hasMessage(mensagem);
+        assertThatThrownBy(() -> useCase().atualizar(ID, EscalaFixture.alteracao(null, null, null)))
+                .isInstanceOf(EntidadeUnprocessableException.class).hasMessage(mensagem);
+    }
+
     @Test
     void atualizarDeveMesclarSalvarEPublicar() {
         escalaExistente();
@@ -76,6 +100,7 @@ class AtualizarEscalaUseCaseTest {
     @Test
     void novaJornadaDeveSerValidada() {
         escalaExistente();
+        vinculoAtivo();
         when(referencias.buscar(TipoReferencia.JORNADA, "jornada-2"))
                 .thenReturn(Optional.of(new Referencia(TipoReferencia.JORNADA, "jornada-2", "12x36", true)));
         when(persistence.buscarPorVinculoId(EscalaFixture.VINCULO_ID)).thenReturn(List.of());
@@ -88,6 +113,7 @@ class AtualizarEscalaUseCaseTest {
     @Test
     void jornadaInexistenteDeveLancar422() {
         escalaExistente();
+        vinculoAtivo();
         when(referencias.buscar(TipoReferencia.JORNADA, "jornada-2")).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> useCase().atualizar(ID, EscalaFixture.alteracao("jornada-2", null, null)))

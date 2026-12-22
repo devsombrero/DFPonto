@@ -34,6 +34,7 @@ public class SwaggerConfig {
                                 - A data de fim é opcional e não pode ser anterior à data de início.
                                 - Os períodos das escalas de um mesmo vínculo não podem se sobrepor.
                                 - O vínculo de uma escala não pode ser alterado.
+                                - Com o vínculo inativo, a escala só pode ser encerrada (data de fim igual ou anterior).
                                 - Eventos publicados: ESCALA_CRIADA, ESCALA_ATUALIZADA e ESCALA_REMOVIDA.
                                 """)
                         .version("1.0.0")

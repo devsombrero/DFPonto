@@ -75,7 +75,7 @@ public interface SwaggerEscalaController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data
     );
 
-    @Operation(summary = "Atualizar escala", description = "Atualiza parcialmente a escala. Campos ausentes mantêm o valor atual; o vínculo não muda.")
+    @Operation(summary = "Atualizar escala", description = "Atualiza parcialmente a escala. Campos ausentes mantêm o valor atual; o vínculo não muda. Com o vínculo inativo, só é possível antecipar ou definir a data de fim.")
     @ApiResponse(responseCode = "200", description = "Escala atualizada com sucesso")
     @ApiResponse(responseCode = "400", description = "Dados inválidos")
     @ApiResponse(responseCode = "404", description = "Escala não encontrada")
