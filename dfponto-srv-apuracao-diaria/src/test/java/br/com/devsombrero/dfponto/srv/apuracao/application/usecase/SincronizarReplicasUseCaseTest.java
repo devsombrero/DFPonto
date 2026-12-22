@@ -7,6 +7,7 @@ import br.com.devsombrero.dfponto.srv.apuracao.domain.enumerator.TipoPeriodo;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.model.EscalaReplica;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.model.MarcacaoReplica;
 import br.com.devsombrero.dfponto.srv.apuracao.domain.model.PeriodoReplica;
+import br.com.devsombrero.dfponto.srv.apuracao.domain.model.VinculoReplica;
 import br.com.devsombrero.dfponto.srv.apuracao.support.ApuracaoFixture;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -15,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import static br.com.devsombrero.dfponto.srv.apuracao.support.ApuracaoFixture.VINCULO_ID;
@@ -59,6 +61,28 @@ class SincronizarReplicasUseCaseTest {
         verify(replicas).salvarJornada(ApuracaoFixture.jornada());
         verify(replicas).removerJornada("j");
         verifyNoInteractions(calcular);
+    }
+
+    @Test
+    void vinculoEJornadaAlteradosDevemRecalcularSuasEscalas() {
+        when(replicas.buscarVinculo(VINCULO_ID))
+                .thenReturn(Optional.of(ApuracaoFixture.vinculo()))
+                .thenReturn(Optional.of(new VinculoReplica(VINCULO_ID, D1, null)));
+        when(replicas.buscarJornada("jornada-1"))
+                .thenReturn(Optional.of(ApuracaoFixture.jornada()))
+                .thenReturn(Optional.empty());
+        when(replicas.buscarEscalasDoVinculo(VINCULO_ID)).thenReturn(List.of(escala(D5, D31)));
+        when(replicas.buscarEscalasDaJornada("jornada-1")).thenReturn(List.of(escala(D10, null)));
+
+        useCase().atualizarVinculo(ApuracaoFixture.vinculo());
+        useCase().atualizarVinculo(ApuracaoFixture.vinculo());
+        useCase().removerVinculo(VINCULO_ID);
+        useCase().atualizarJornada(ApuracaoFixture.jornada());
+        useCase().atualizarJornada(ApuracaoFixture.jornada());
+        useCase().removerJornada("jornada-1");
+
+        verify(calcular, times(2)).calcularPeriodo(VINCULO_ID, D5, D31);
+        verify(calcular, times(2)).calcularPeriodo(VINCULO_ID, D10, null);
     }
 
     @Test

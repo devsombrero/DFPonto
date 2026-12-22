@@ -30,6 +30,10 @@ public interface ReplicaPersistenceOutputPort {
 
     Optional<EscalaReplica> buscarEscalaVigente(String vinculoId, LocalDate data);
 
+    List<EscalaReplica> buscarEscalasDoVinculo(String vinculoId);
+
+    List<EscalaReplica> buscarEscalasDaJornada(String jornadaId);
+
     void salvarEscala(EscalaReplica escala);
 
     void removerEscala(String id);

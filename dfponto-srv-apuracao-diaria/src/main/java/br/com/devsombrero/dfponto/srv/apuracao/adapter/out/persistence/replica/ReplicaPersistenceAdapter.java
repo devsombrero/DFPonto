@@ -68,6 +68,16 @@ public class ReplicaPersistenceAdapter implements ReplicaPersistenceOutputPort {
     }
 
     @Override
+    public List<EscalaReplica> buscarEscalasDoVinculo(String vinculoId) {
+        return escalas.findByVinculoId(vinculoId).stream().map(EscalaReplicaDocument::toDomain).toList();
+    }
+
+    @Override
+    public List<EscalaReplica> buscarEscalasDaJornada(String jornadaId) {
+        return escalas.findByJornadaId(jornadaId).stream().map(EscalaReplicaDocument::toDomain).toList();
+    }
+
+    @Override
     public void salvarEscala(EscalaReplica escala) {
         escalas.save(EscalaReplicaDocument.fromDomain(escala));
     }

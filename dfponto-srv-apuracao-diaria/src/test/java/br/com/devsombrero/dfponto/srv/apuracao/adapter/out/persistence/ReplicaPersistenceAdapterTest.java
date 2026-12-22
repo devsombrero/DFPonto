@@ -75,6 +75,10 @@ class ReplicaPersistenceAdapterTest {
         assertThat(adapter().buscarEscala("e")).contains(encerrada);
         assertThat(adapter().buscarEscalaVigente(VINCULO_ID, DATA)).isEmpty();
         assertThat(adapter().buscarEscalaVigente(VINCULO_ID, DATA.minusDays(2))).contains(encerrada);
+        when(escalas.findByVinculoId(VINCULO_ID)).thenReturn(List.of(EscalaReplicaDocument.fromDomain(encerrada)));
+        when(escalas.findByJornadaId("j")).thenReturn(List.of(EscalaReplicaDocument.fromDomain(encerrada)));
+        assertThat(adapter().buscarEscalasDoVinculo(VINCULO_ID)).containsExactly(encerrada);
+        assertThat(adapter().buscarEscalasDaJornada("j")).containsExactly(encerrada);
         adapter().salvarEscala(encerrada);
         adapter().removerEscala("e");
 

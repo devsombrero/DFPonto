@@ -11,6 +11,7 @@ import br.com.devsombrero.dfponto.srv.apuracao.domain.model.VinculoReplica;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -29,22 +30,37 @@ public class SincronizarReplicasUseCase implements SincronizarReplicasInputPort 
 
     @Override
     public void atualizarVinculo(VinculoReplica vinculo) {
+        boolean alterado = replicas.buscarVinculo(vinculo.id()).filter(vinculo::equals).isEmpty();
         replicas.salvarVinculo(vinculo);
+        if (alterado) {
+            recalcular(replicas.buscarEscalasDoVinculo(vinculo.id()));
+        }
     }
 
     @Override
     public void removerVinculo(String id) {
         replicas.removerVinculo(id);
+        recalcular(replicas.buscarEscalasDoVinculo(id));
     }
 
     @Override
     public void atualizarJornada(JornadaReplica jornada) {
+        boolean alterada = replicas.buscarJornada(jornada.id()).filter(jornada::equals).isEmpty();
         replicas.salvarJornada(jornada);
+        if (alterada) {
+            recalcular(replicas.buscarEscalasDaJornada(jornada.id()));
+        }
     }
 
     @Override
     public void removerJornada(String id) {
         replicas.removerJornada(id);
+        recalcular(replicas.buscarEscalasDaJornada(id));
+    }
+
+    private void recalcular(List<EscalaReplica> escalas) {
+        escalas.forEach(escala ->
+                calcularApuracaoInputPort.calcularPeriodo(escala.vinculoId(), escala.dataInicio(), escala.dataFim()));
     }
 
     @Override
