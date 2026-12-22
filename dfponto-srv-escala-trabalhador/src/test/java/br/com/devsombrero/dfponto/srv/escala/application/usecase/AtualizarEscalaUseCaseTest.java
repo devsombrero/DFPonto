@@ -69,6 +69,9 @@ class AtualizarEscalaUseCaseTest {
 
         assertThat(useCase().atualizar(ID, EscalaFixture.alteracao(null, null, FIM.minusDays(10))).dataFim())
                 .isEqualTo(FIM.minusDays(10));
+        assertThat(useCase().atualizar(ID, EscalaFixture.alteracao(EscalaFixture.JORNADA_ID, EscalaFixture.INICIO, FIM.minusDays(5))).dataFim())
+                .isEqualTo(FIM.minusDays(5));
+        assertThat(useCase().atualizar(ID, EscalaFixture.alteracao(null, null, null)).dataFim()).isEqualTo(FIM);
         verifyNoInteractions(referencias);
 
         String mensagem = "Vínculo não encontrado ou inativo: " + EscalaFixture.VINCULO_ID;
@@ -76,8 +79,15 @@ class AtualizarEscalaUseCaseTest {
                 .isInstanceOf(EntidadeUnprocessableException.class).hasMessage(mensagem);
         assertThatThrownBy(() -> useCase().atualizar(ID, EscalaFixture.alteracao(null, EscalaFixture.INICIO.plusDays(1), null)))
                 .isInstanceOf(EntidadeUnprocessableException.class).hasMessage(mensagem);
+    }
+
+    @Test
+    void vinculoInativoNaoPermiteManterEscalaSemFim() {
+        escalaExistente();
+
         assertThatThrownBy(() -> useCase().atualizar(ID, EscalaFixture.alteracao(null, null, null)))
-                .isInstanceOf(EntidadeUnprocessableException.class).hasMessage(mensagem);
+                .isInstanceOf(EntidadeUnprocessableException.class)
+                .hasMessage("Vínculo não encontrado ou inativo: " + EscalaFixture.VINCULO_ID);
     }
 
     @Test

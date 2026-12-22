@@ -56,7 +56,7 @@ public class AtualizarEscalaUseCase implements AtualizarEscalaInputPort {
         }
         Escala escala = atual.mesclar(alteracao);
         escala.validarPeriodo();
-        if (!apenasEncerra(atual, alteracao)) {
+        if (!apenasEncerra(atual, escala)) {
             referenciaValidator.validarAtiva(TipoReferencia.VINCULO, escala.vinculoId());
         }
         if (!escala.jornadaId().equals(atual.jornadaId())) {
@@ -69,10 +69,10 @@ public class AtualizarEscalaUseCase implements AtualizarEscalaInputPort {
         return retorno;
     }
 
-    private static boolean apenasEncerra(Escala atual, Escala alteracao) {
-        return alteracao.jornadaId() == null
-                && alteracao.dataInicio() == null
-                && alteracao.dataFim() != null
-                && (atual.dataFim() == null || !alteracao.dataFim().isAfter(atual.dataFim()));
+    private static boolean apenasEncerra(Escala atual, Escala escala) {
+        return escala.jornadaId().equals(atual.jornadaId())
+                && escala.dataInicio().equals(atual.dataInicio())
+                && escala.dataFim() != null
+                && (atual.dataFim() == null || !escala.dataFim().isAfter(atual.dataFim()));
     }
 }
