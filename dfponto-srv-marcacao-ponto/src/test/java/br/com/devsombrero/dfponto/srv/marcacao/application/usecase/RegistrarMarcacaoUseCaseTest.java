@@ -82,6 +82,9 @@ class RegistrarMarcacaoUseCaseTest {
         assertThatThrownBy(() -> useCase().registrar(marcacao(MarcacaoFixture.AGORA.plusMinutes(5))))
                 .isInstanceOf(EntidadeUnprocessableException.class)
                 .hasMessage("A marcação não pode estar no futuro");
+        assertThatThrownBy(() -> useCase().registrar(marcacao(MarcacaoFixture.AGORA.withSecond(0).plusSeconds(61))))
+                .isInstanceOf(EntidadeUnprocessableException.class)
+                .hasMessage("A marcação não pode estar no futuro");
         verifyNoInteractions(vinculos, persistence, evento);
     }
 

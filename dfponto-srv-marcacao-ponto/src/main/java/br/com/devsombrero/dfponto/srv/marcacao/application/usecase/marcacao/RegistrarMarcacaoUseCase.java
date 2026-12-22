@@ -50,8 +50,8 @@ public class RegistrarMarcacaoUseCase implements RegistrarMarcacaoInputPort {
             logger.warn(getClass(), "Registro de marcação recusado: requisição nula");
             throw new RequisicaoInvalidaException("Marcação não pode ser nula");
         }
+        requisicao.validarRegistro(LocalDateTime.now(clock));
         Marcacao marcacao = requisicao.normalizada();
-        marcacao.validarRegistro(LocalDateTime.now(clock));
         VinculoReplica vinculo = vinculoReplicaOutputPort.buscar(marcacao.vinculoId())
                 .filter(VinculoReplica::ativo)
                 .orElseThrow(() -> new EntidadeUnprocessableException(
