@@ -58,6 +58,19 @@ class FeriasTest {
     }
 
     @Test
+    void aquisitivoConflitanteDeveDetectarPeriodosDeslocados() {
+        Ferias base = FeriasFixture.feriasSalvas();
+        assertThat(base.aquisitivoConflitante(base)).isFalse();
+        assertThat(base.aquisitivoConflitante(aquisitivo("2025-01-03"))).isTrue();
+        assertThat(base.aquisitivoConflitante(aquisitivo("2026-01-02"))).isFalse();
+        assertThat(base.aquisitivoConflitante(aquisitivo("2024-01-02"))).isFalse();
+    }
+
+    private static Ferias aquisitivo(String inicio) {
+        return new Ferias("v", LocalDate.parse(inicio), LocalDate.parse("2027-06-01"), 10, 0, null);
+    }
+
+    @Test
     void comAbonoPadraoDeveAssumirZero() {
         Ferias semAbono = new Ferias("v", FeriasFixture.AQUISITIVO, FeriasFixture.INICIO, 10, null, null);
         assertThat(semAbono.comAbonoPadrao().diasAbono()).isZero();

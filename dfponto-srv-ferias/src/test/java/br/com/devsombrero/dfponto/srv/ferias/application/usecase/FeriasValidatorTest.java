@@ -79,6 +79,13 @@ class FeriasValidatorTest {
     }
 
     @Test
+    void aquisitivoDeslocadoDeveLancar422() {
+        outras(new Ferias("o", FeriasFixture.VINCULO_ID, LocalDate.parse("2025-01-03"), LocalDate.parse("2026-03-01"),
+                10, 0, null, FeriasFixture.feriasSalvas().status(), null, null, null));
+        falha(FeriasFixture.feriasNovas(), "O período aquisitivo informado se sobrepõe a outro período aquisitivo do vínculo");
+    }
+
+    @Test
     void sobreposicaoDeveLancar422() {
         outras(ferias("o", "2026-01-20", 5, 0));
         falha(FeriasFixture.feriasNovas(), "O período informado se sobrepõe a outras férias programadas do vínculo");
@@ -102,6 +109,8 @@ class FeriasValidatorTest {
     void umDosTresPeriodosDeveTerQuatorzeDias() {
         outras(ferias("a", "2026-01-05", 10, 0), ferias("b", "2026-02-01", 10, 0));
         falha(ferias(null, "2026-03-01", 5, 0), "Um dos períodos de férias deve ter pelo menos 14 dias");
+        outras(ferias("a", "2026-01-05", 10, 10));
+        falha(ferias(null, "2026-03-01", 10, 0), "Um dos períodos de férias deve ter pelo menos 14 dias");
         outras(ferias("a", "2026-01-05", 14, 0), ferias("b", "2026-02-01", 5, 0));
         aceita(ferias(null, "2026-03-01", 5, 0));
         outras(ferias("a", "2026-01-05", 5, 0), ferias("b", "2026-02-01", 5, 0));

@@ -25,6 +25,10 @@ public class FeriasValidator {
                 .filter(Ferias::programada)
                 .filter(outra -> !Objects.equals(outra.id(), ferias.id()))
                 .toList();
+        if (outras.stream().anyMatch(ferias::aquisitivoConflitante)) {
+            throw new EntidadeUnprocessableException(
+                    "O período aquisitivo informado se sobrepõe a outro período aquisitivo do vínculo");
+        }
         if (outras.stream().anyMatch(ferias::sobrepoe)) {
             throw new EntidadeUnprocessableException("O período informado se sobrepõe a outras férias programadas do vínculo");
         }
@@ -45,7 +49,9 @@ public class FeriasValidator {
         }
         boolean temPrincipal = ferias.dias() >= DIAS_PERIODO_PRINCIPAL
                 || mesmoAquisitivo.stream().anyMatch(outra -> outra.dias() >= DIAS_PERIODO_PRINCIPAL);
-        if (mesmoAquisitivo.size() + 1 == MAXIMO_PERIODOS && !temPrincipal) {
+        boolean semEspacoParaPrincipal = mesmoAquisitivo.size() + 1 == MAXIMO_PERIODOS
+                || Ferias.DIAS_DIREITO - consumidos < DIAS_PERIODO_PRINCIPAL;
+        if (semEspacoParaPrincipal && !temPrincipal) {
             throw new EntidadeUnprocessableException(
                     "Um dos períodos de férias deve ter pelo menos " + DIAS_PERIODO_PRINCIPAL + " dias");
         }

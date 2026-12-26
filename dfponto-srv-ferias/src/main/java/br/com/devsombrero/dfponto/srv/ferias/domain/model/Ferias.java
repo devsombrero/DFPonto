@@ -72,6 +72,12 @@ public record Ferias(
         return periodoAquisitivoInicio.equals(outra.periodoAquisitivoInicio());
     }
 
+    public boolean aquisitivoConflitante(Ferias outra) {
+        return !mesmoPeriodoAquisitivo(outra)
+                && !periodoAquisitivoInicio.isAfter(outra.periodoAquisitivoFim())
+                && !outra.periodoAquisitivoInicio().isAfter(periodoAquisitivoFim());
+    }
+
     public boolean sobrepoe(Ferias outra) {
         return !dataInicio.isAfter(outra.dataFim()) && !outra.dataInicio().isAfter(dataFim());
     }
