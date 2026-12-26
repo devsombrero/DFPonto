@@ -89,6 +89,12 @@ class AtualizarAfastamentoUseCaseTest {
                 .hasMessage("Vínculo não encontrado ou inativo: " + AfastamentoFixture.VINCULO_ID);
         assertThatThrownBy(() -> useCase().atualizar(ID, AfastamentoFixture.alteracao(TipoAfastamento.OUTROS, null, null)))
                 .isInstanceOf(EntidadeUnprocessableException.class);
+        assertThatThrownBy(() -> useCase().atualizar(ID, AfastamentoFixture.alteracao(null, null, AfastamentoFixture.FIM)))
+                .isInstanceOf(EntidadeUnprocessableException.class);
+        assertThatThrownBy(() -> useCase().atualizar(ID, new Afastamento(null, null, null, null, "A00", null)))
+                .isInstanceOf(EntidadeUnprocessableException.class);
+        assertThatThrownBy(() -> useCase().atualizar(ID, new Afastamento(null, null, null, null, null, "Outra")))
+                .isInstanceOf(EntidadeUnprocessableException.class);
         assertThatThrownBy(() -> useCase().atualizar(ID, AfastamentoFixture.alteracao(null, AfastamentoFixture.INICIO.minusDays(1), null)))
                 .isInstanceOf(EntidadeUnprocessableException.class);
         verify(persistence, never()).atualizar(any(), any());

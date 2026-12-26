@@ -16,6 +16,8 @@ import br.com.devsombrero.dfponto.srv.afastamento.domain.mapper.AfastamentoMappe
 import br.com.devsombrero.dfponto.srv.afastamento.domain.model.Afastamento;
 import org.springframework.stereotype.Component;
 
+import java.util.Objects;
+
 @Component
 public class AtualizarAfastamentoUseCase implements AtualizarAfastamentoInputPort {
 
@@ -73,7 +75,9 @@ public class AtualizarAfastamentoUseCase implements AtualizarAfastamentoInputPor
     private static boolean apenasEncerra(Afastamento atual, Afastamento afastamento) {
         return afastamento.tipo() == atual.tipo()
                 && afastamento.dataInicio().equals(atual.dataInicio())
+                && Objects.equals(afastamento.cid(), atual.cid())
+                && Objects.equals(afastamento.observacao(), atual.observacao())
                 && afastamento.dataFim() != null
-                && (atual.dataFim() == null || !afastamento.dataFim().isAfter(atual.dataFim()));
+                && (atual.dataFim() == null || afastamento.dataFim().isBefore(atual.dataFim()));
     }
 }
