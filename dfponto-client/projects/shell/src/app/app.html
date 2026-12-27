@@ -6,7 +6,7 @@
     class="menu"
     aria-label="Menu principal"
   >
-    <a class="marca" routerLink="/" (click)="celular() && menu.close()">
+    <a class="marca" routerLink="/" (click)="fecharNoCelular(menu)">
       <mat-icon>schedule</mat-icon>
       DFPonto
     </a>
@@ -20,7 +20,7 @@
             routerLinkActive
             #ativo="routerLinkActive"
             [activated]="ativo.isActive"
-            (click)="celular() && menu.close()"
+            (click)="fecharNoCelular(menu)"
           >
             <mat-icon matListItemIcon>{{ item.icone }}</mat-icon>
             <span matListItemTitle>{{ item.rotulo }}</span>
