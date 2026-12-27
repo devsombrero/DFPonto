@@ -1,0 +1,127 @@
+name: Testes de API
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    name: Empacotar os serviços e o gateway
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Empacotar
+        run: |
+          for modulo in dfponto-gateway dfponto-srv-*; do
+            echo "::group::$modulo"
+            (cd "$modulo" && chmod +x mvnw && ./mvnw -B -q -DskipTests package)
+            echo "::endgroup::"
+          done
+
+      - name: Guardar os jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: jars
+          path: '*/target/*-SNAPSHOT.jar'
+          retention-days: 1
+
+  e2e:
+    name: E2E ${{ matrix.cenario }}
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cenario:
+          - gateway
+          - empresa
+          - cargo
+          - departamento
+          - trabalhador
+          - vinculo
+          - jornada
+          - escala
+          - marcacao
+          - apuracao
+          - banco-horas
+          - afastamento
+          - ferias
+          - integrado
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Baixar os jars
+        uses: actions/download-artifact@v4
+        with:
+          name: jars
+
+      - name: Subir o MongoDB e o Kafka
+        run: |
+          docker compose up -d
+          docker wait dfponto-kafka-topicos
+
+      - name: Iniciar os 12 serviços e o gateway
+        run: |
+          mkdir -p logs
+          for jar in */target/*-SNAPSHOT.jar; do
+            nome=$(basename "$jar" -0.0.1-SNAPSHOT.jar)
+            nohup java -Xmx384m -jar "$jar" > "logs/$nome.log" 2>&1 &
+          done
+          for porta in $(seq 8081 8092); do
+            for i in $(seq 1 90); do
+              curl -sf "http://localhost:$porta/v3/api-docs" > /dev/null && break
+              if [ "$i" = 90 ]; then
+                echo "O serviço da porta $porta não subiu a tempo"
+                tail -n 80 logs/*.log
+                exit 1
+              fi
+              sleep 2
+            done
+          done
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8080/api/v1/empresas > /dev/null && echo "Ambiente disponível" && exit 0
+            sleep 2
+          done
+          echo "O gateway não subiu a tempo"
+          cat logs/dfponto-gateway.log
+          exit 1
+
+      - name: Rodar os cenários @${{ matrix.cenario }}
+        working-directory: e2e
+        run: mvn -B test -Dcucumber.filter.tags="@${{ matrix.cenario }} and not @wip"
+        env:
+          API_URL: http://localhost:8080
+
+      - name: Publicar o relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-${{ matrix.cenario }}
+          path: |
+            e2e/target/cucumber-report.html
+            e2e/target/cucumber.json
+            e2e/target/cucumber.xml
+            logs/

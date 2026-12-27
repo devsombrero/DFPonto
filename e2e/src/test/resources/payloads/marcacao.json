@@ -1,0 +1,5 @@
+{
+  "vinculoId": "{{vinculo}}",
+  "dataHora": "{{data:hoje-1}}T08:00:00",
+  "origem": "REP"
+}

@@ -1,0 +1,15 @@
+{
+  "razaoSocial": "Empresa E2E {{aleatorio}} Ltda",
+  "nomeFantasia": "Empresa E2E",
+  "cnpj": "{{cnpj>cnpj}}",
+  "email": "rh@empresa-e2e.com.br",
+  "telefone": "1133334444",
+  "endereco": {
+    "logradouro": "Avenida Paulista",
+    "numero": "1000",
+    "bairro": "Bela Vista",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "01310100"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "nome": "Analista E2E {{aleatorio>nomeCargo}}",
+  "cbo": "{{digitos:6}}",
+  "descricao": "Cargo criado pelos testes e2e",
+  "nivel": "PLENO"
+}

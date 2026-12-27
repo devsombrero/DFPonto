@@ -68,3 +68,18 @@ Subir o gateway e os serviços desejados, cada um na sua pasta:
 cd dfponto-gateway
 ./mvnw spring-boot:run
 ```
+
+## Testes de API
+
+A pasta `e2e` tem os cenários em Cucumber com REST Assured, todos chamados pelo gateway. Com o MongoDB, o Kafka, os 12 serviços e o gateway no ar:
+
+```bash
+cd e2e
+mvn test                                         # todos os cenários
+mvn test -Dcucumber.filter.tags="@ferias"        # só um serviço
+mvn test -Dcucumber.filter.tags="@integrado"     # fluxo entre todos os serviços
+```
+
+Tags por serviço: `@gateway`, `@empresa`, `@cargo`, `@departamento`, `@trabalhador`, `@vinculo`, `@jornada`, `@escala`, `@marcacao`, `@apuracao`, `@banco-horas`, `@afastamento` e `@ferias`.
+
+O workflow `Testes de API` roda cada tag num job separado do GitHub Actions, com o ambiente completo, e publica o relatório do Cucumber e os logs dos serviços.
