@@ -69,6 +69,10 @@ cd dfponto-gateway
 ./mvnw spring-boot:run
 ```
 
+## Client
+
+A interface web fica em `dfponto-client`: um shell em Angular com Angular Material que carrega quatro microfrontends (Cadastros, Jornadas, Ponto e Ausências) com Native Federation. Veja o README da pasta para executar.
+
 ## Testes de API
 
 A pasta `e2e` tem os cenários em Cucumber com REST Assured, todos chamados pelo gateway. Com o MongoDB, o Kafka, os 12 serviços e o gateway no ar:

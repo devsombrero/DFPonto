@@ -1,0 +1,6 @@
+{
+  "cadastros": "http://localhost:4201/remoteEntry.json",
+  "jornadas": "http://localhost:4202/remoteEntry.json",
+  "ponto": "http://localhost:4203/remoteEntry.json",
+  "ausencias": "http://localhost:4204/remoteEntry.json"
+}

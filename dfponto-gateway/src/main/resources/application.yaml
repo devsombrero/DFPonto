@@ -8,6 +8,15 @@ spring:
     gateway:
       server:
         webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/api/**]':
+                allowed-origins: ${CLIENT_ORIGINS:http://localhost:4200}
+                allowed-methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
+                allowed-headers: "*"
+                exposed-headers: X-Correlation-ID
+                max-age: 3600
           routes:
             - id: trabalhador
               uri: ${TRABALHADOR_URL:http://localhost:8081}
