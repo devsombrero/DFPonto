@@ -1,0 +1,13 @@
+{
+  "descricao": "Comercial 40h E2E {{aleatorio>descricaoJornada}}",
+  "toleranciaMinutos": 10,
+  "dias": [
+    { "diaSemana": "MONDAY", "folga": false, "entrada": "08:00", "saidaIntervalo": "12:00", "retornoIntervalo": "13:00", "saida": "17:00" },
+    { "diaSemana": "TUESDAY", "folga": false, "entrada": "08:00", "saidaIntervalo": "12:00", "retornoIntervalo": "13:00", "saida": "17:00" },
+    { "diaSemana": "WEDNESDAY", "folga": false, "entrada": "08:00", "saidaIntervalo": "12:00", "retornoIntervalo": "13:00", "saida": "17:00" },
+    { "diaSemana": "THURSDAY", "folga": false, "entrada": "08:00", "saidaIntervalo": "12:00", "retornoIntervalo": "13:00", "saida": "17:00" },
+    { "diaSemana": "FRIDAY", "folga": false, "entrada": "08:00", "saidaIntervalo": "12:00", "retornoIntervalo": "13:00", "saida": "17:00" },
+    { "diaSemana": "SATURDAY", "folga": true },
+    { "diaSemana": "SUNDAY", "folga": true }
+  ]
+}

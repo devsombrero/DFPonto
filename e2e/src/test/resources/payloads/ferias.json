@@ -1,0 +1,8 @@
+{
+  "vinculoId": "{{vinculo}}",
+  "periodoAquisitivoInicio": "{{admissao}}",
+  "dataInicio": "{{data:hoje-400}}",
+  "dias": 30,
+  "diasAbono": 0,
+  "observacao": "Férias programadas pelos testes e2e"
+}

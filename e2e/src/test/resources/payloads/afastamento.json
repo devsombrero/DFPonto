@@ -1,0 +1,8 @@
+{
+  "vinculoId": "{{vinculo}}",
+  "tipo": "ATESTADO_MEDICO",
+  "dataInicio": "{{data:hoje-10}}",
+  "dataFim": "{{data:hoje-8}}",
+  "cid": "J11",
+  "observacao": "Atestado registrado pelos testes e2e"
+}

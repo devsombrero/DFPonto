@@ -1,0 +1,7 @@
+{
+  "vinculoId": "{{vinculo}}",
+  "data": "{{data:hoje-1}}",
+  "tipo": "AJUSTE",
+  "minutos": 600,
+  "justificativa": "Ajuste registrado pelos testes e2e"
+}

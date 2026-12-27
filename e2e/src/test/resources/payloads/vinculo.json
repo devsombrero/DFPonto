@@ -1,0 +1,11 @@
+{
+  "trabalhadorId": "{{colaborador}}",
+  "empresaId": "{{empresa}}",
+  "cargoId": "{{cargo}}",
+  "departamentoId": "{{departamento}}",
+  "matricula": "{{digitos:8>matricula}}",
+  "tipoContrato": "INDETERMINADO",
+  "dataAdmissao": "{{data:hoje-800>admissao}}",
+  "salario": 3500.00,
+  "cargaHorariaSemanal": 2400
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Empresa",
+  "type": "object",
+  "required": ["id", "razaoSocial", "cnpj", "email", "telefone", "endereco", "status", "dataCriacao"],
+  "properties": {
+    "id": { "type": "string" },
+    "razaoSocial": { "type": "string" },
+    "cnpj": { "type": "string", "pattern": "^[0-9]{14}$" },
+    "email": { "type": "string" },
+    "telefone": { "type": "string" },
+    "endereco": {
+      "type": "object",
+      "required": ["logradouro", "numero", "bairro", "cidade", "uf", "cep"]
+    },
+    "status": { "enum": ["ATIVA", "INATIVA"] },
+    "dataCriacao": { "type": "string" }
+  }
+}

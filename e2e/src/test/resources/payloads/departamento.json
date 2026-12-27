@@ -1,0 +1,6 @@
+{
+  "nome": "Departamento E2E",
+  "codigo": "{{aleatorio>codigoDepartamento}}",
+  "descricao": "Departamento criado pelos testes e2e",
+  "centroCusto": "CC-100"
+}

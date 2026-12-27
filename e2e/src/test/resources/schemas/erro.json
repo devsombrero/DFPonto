@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Erro",
+  "type": "object",
+  "required": ["timestamp", "status", "erro", "mensagem", "path"],
+  "properties": {
+    "timestamp": { "type": "string" },
+    "status": { "type": "integer" },
+    "erro": { "type": "string" },
+    "mensagem": { "type": "string" },
+    "path": { "type": "string" },
+    "detalhes": { "type": ["array", "null"], "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}
