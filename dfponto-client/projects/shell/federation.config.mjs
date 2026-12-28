@@ -9,7 +9,11 @@ export default withNativeFederation({
 
   //shareScope: autoShareScope({level: 'minor'}),
 
-  shared: fromPackageJson().patch(['@angular/*'], { includeSecondaries: { keepAll: true } }),
+  shared: fromPackageJson()
+    .patch(['@angular/*'], { includeSecondaries: { keepAll: true } })
+    .override({
+      '@angular/common/locales/pt': { singleton: true, strictVersion: true, requiredVersion: 'auto' },
+    }),
 
   sharedMappings: mappingsFromWorkspace({ singleton: true }).filter(['@dfponto/*']).get(),
 
