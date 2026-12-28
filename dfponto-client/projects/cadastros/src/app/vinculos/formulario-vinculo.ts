@@ -113,6 +113,9 @@ export class FormularioVinculo implements OnInit {
       dataAdmissao: dataLocal(vinculo.dataAdmissao),
       dataFimPrevista: dataLocal(vinculo.dataFimPrevista),
     });
+    // O msVinculoTrabalhador não troca colaborador nem empresa de um vínculo existente.
+    this.form.controls.trabalhadorId.disable();
+    this.form.controls.empresaId.disable();
     if (vinculo.status === 'DESLIGADO') {
       this.desligado.set(true);
       this.form.disable();
@@ -127,13 +130,15 @@ export class FormularioVinculo implements OnInit {
       this.form.markAllAsTouched();
       return;
     }
+    const id = this.id();
     const valor = this.form.getRawValue();
     const corpo = semVazios({
       ...valor,
+      trabalhadorId: id ? undefined : valor.trabalhadorId,
+      empresaId: id ? undefined : valor.empresaId,
       dataAdmissao: dataIso(valor.dataAdmissao),
       dataFimPrevista: this.precisaDataFim() ? dataIso(valor.dataFimPrevista) : undefined,
     }) as unknown as Partial<Vinculo>;
-    const id = this.id();
     this.salvando.set(true);
     (id ? this.api.atualizar(id, corpo) : this.api.cadastrar(corpo)).subscribe({
       next: () => {
