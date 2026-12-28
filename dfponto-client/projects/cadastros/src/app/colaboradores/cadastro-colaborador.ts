@@ -1,4 +1,5 @@
 import { Component, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -43,6 +44,23 @@ export class CadastroColaborador {
   protected readonly cadastroId = signal<string | null>(null);
   protected readonly grupos = gruposColaborador(this.fb);
   protected readonly finalizacao = this.fb.nonNullable.group({ urlFoto: [''] });
+
+  constructor() {
+    // Uma etapa alterada depois de gravada precisa ser gravada de novo antes de seguir.
+    const etapas: FormGroup[] = [
+      this.grupos.contatos,
+      this.grupos.endereco,
+      this.grupos.documentos,
+    ];
+    etapas.forEach((grupo, i) =>
+      grupo.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+        const passo = this.stepper().steps.get(i + 1);
+        if (passo) {
+          passo.completed = false;
+        }
+      }),
+    );
+  }
 
   protected enviarDadosPessoais(): void {
     const grupo = this.grupos.dadosPessoais;

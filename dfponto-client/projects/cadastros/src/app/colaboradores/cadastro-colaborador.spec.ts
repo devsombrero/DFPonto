@@ -76,6 +76,16 @@ describe('CadastroColaborador', () => {
     contatos.flush({});
   });
 
+  it('etapa alterada depois de gravada volta a ficar pendente', () => {
+    const interno = componente as unknown as {
+      grupos: { endereco: { patchValue(v: object): void } };
+      stepper(): { steps: { get(i: number): { completed: boolean } } };
+    };
+    interno.stepper().steps.get(2).completed = true;
+    interno.grupos.endereco.patchValue({ cep: '123' });
+    expect(interno.stepper().steps.get(2).completed).toBe(false);
+  });
+
   it('volta para a lista ao finalizar', () => {
     const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     (componente as unknown as { cadastroId: { set(v: string): void } }).cadastroId.set('c1');
