@@ -101,6 +101,11 @@ export class CadastroColaborador {
             this.notificacao.sucesso('Colaborador cadastrado');
             this.router.navigate(['..'], { relativeTo: this.rota });
           } else {
+            // A etapa só conta como concluída depois de gravada: o cabeçalho não pula etapas.
+            const passo = this.stepper().selected;
+            if (passo) {
+              passo.completed = true;
+            }
             this.stepper().next();
           }
         },

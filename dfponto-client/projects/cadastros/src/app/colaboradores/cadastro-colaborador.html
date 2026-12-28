@@ -4,7 +4,12 @@
 />
 
 <mat-stepper linear orientation="vertical" #etapas>
-  <mat-step label="Dados pessoais" [stepControl]="grupos.dadosPessoais" [editable]="!cadastroId()">
+  <mat-step
+    label="Dados pessoais"
+    completed="false"
+    [stepControl]="grupos.dadosPessoais"
+    [editable]="!cadastroId()"
+  >
     <form [formGroup]="grupos.dadosPessoais" (ngSubmit)="enviarDadosPessoais()">
       <dfp-campos-pessoais [grupo]="grupos.dadosPessoais" />
       <div class="botoes">
@@ -13,7 +18,7 @@
       </div>
     </form>
   </mat-step>
-  <mat-step label="Contatos" [stepControl]="grupos.contatos">
+  <mat-step label="Contatos" completed="false" [stepControl]="grupos.contatos">
     <form [formGroup]="grupos.contatos" (ngSubmit)="enviarContatos()">
       <dfp-campos-contato [grupo]="grupos.contatos" />
       <div class="botoes">
@@ -21,7 +26,7 @@
       </div>
     </form>
   </mat-step>
-  <mat-step label="Endereço" [stepControl]="grupos.endereco">
+  <mat-step label="Endereço" completed="false" [stepControl]="grupos.endereco">
     <form [formGroup]="grupos.endereco" (ngSubmit)="enviarEndereco()">
       <dfp-campos-endereco [grupo]="grupos.endereco" />
       <div class="botoes">
@@ -29,7 +34,7 @@
       </div>
     </form>
   </mat-step>
-  <mat-step label="Documentos" [stepControl]="grupos.documentos">
+  <mat-step label="Documentos" completed="false" [stepControl]="grupos.documentos">
     <form [formGroup]="grupos.documentos" (ngSubmit)="enviarDocumentos()">
       <dfp-campos-documentos [grupo]="grupos.documentos" />
       <div class="botoes">
