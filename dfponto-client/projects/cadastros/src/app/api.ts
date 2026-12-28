@@ -1,7 +1,7 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Filtros, Pagina, parametros, RecursoApi } from '@dfponto/shared';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import {
   Cargo,
   Colaborador,
@@ -47,6 +47,14 @@ export class VinculoApi extends RecursoApi<Vinculo> {
 export type EtapaColaborador =
   'dados-pessoais' | 'contatos' | 'enderecos' | 'documentos' | 'finalizacao';
 
+/** O msTrabalhador devolve o total em `totalConteudo`. */
+interface PaginaTrabalhador {
+  conteudo: Colaborador[];
+  paginaAtual: number;
+  totalPaginas: number;
+  totalConteudo: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ColaboradorApi extends RecursoApi<Colaborador> {
   constructor() {
@@ -64,7 +72,15 @@ export class ColaboradorApi extends RecursoApi<Colaborador> {
       pagina: paginaAtual,
       tamanho: tamanhoPagina,
     });
-    return this.http.get<Pagina<Colaborador>>(this.url, { params });
+    return this.http.get<PaginaTrabalhador>(this.url, { params }).pipe(
+      map((pagina) => ({
+        conteudo: pagina.conteudo,
+        paginaAtual: pagina.paginaAtual,
+        tamanhoPagina,
+        totalPaginas: pagina.totalPaginas,
+        totalElementos: pagina.totalConteudo,
+      })),
+    );
   }
 
   iniciarCadastro(): Observable<RetornoEtapa> {

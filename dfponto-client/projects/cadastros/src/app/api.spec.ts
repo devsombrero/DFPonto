@@ -30,14 +30,30 @@ describe('APIs do MFE Cadastros', () => {
   });
 
   it('colaboradores paginam com pagina e tamanho', () => {
-    TestBed.inject(ColaboradorApi).listar(2, 10, { nome: 'Ana', cpf: '' }).subscribe();
+    let pagina: object | undefined;
+    TestBed.inject(ColaboradorApi)
+      .listar(2, 10, { nome: 'Ana', cpf: '' })
+      .subscribe((p) => (pagina = p));
     const req = http.expectOne((r) => r.url === '/api/v1/colaboradores');
     expect(req.request.params.get('pagina')).toBe('2');
     expect(req.request.params.get('tamanho')).toBe('10');
     expect(req.request.params.get('nome')).toBe('Ana');
     expect(req.request.params.has('cpf')).toBe(false);
     expect(req.request.params.has('paginaAtual')).toBe(false);
-    req.flush({ conteudo: [] });
+    req.flush({
+      conteudo: [],
+      paginaAtual: 2,
+      totalPaginas: 4,
+      totalConteudo: 35,
+      tamanhoElementos: 0,
+    });
+    expect(pagina).toEqual({
+      conteudo: [],
+      paginaAtual: 2,
+      tamanhoPagina: 10,
+      totalPaginas: 4,
+      totalElementos: 35,
+    });
   });
 
   it('colaboradores gravam cada etapa do cadastro', () => {
