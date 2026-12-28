@@ -1,0 +1,69 @@
+@if (carregando()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (erro(); as mensagem) {
+  <div class="estado estado--erro" role="alert">
+    <mat-icon>error</mat-icon>
+    <span>{{ mensagem }}</span>
+    <button mat-button (click)="carregar()">Tentar de novo</button>
+  </div>
+} @else if (pagina()?.conteudo?.length === 0) {
+  <div class="estado">
+    <mat-icon>inbox</mat-icon>
+    <span>Nenhum {{ nomeItem() }} encontrado.</span>
+  </div>
+} @else if (pagina(); as dados) {
+  <div class="rolagem">
+    <table mat-table [dataSource]="dados.conteudo">
+      @for (coluna of colunas(); track coluna.chave) {
+        <ng-container [matColumnDef]="coluna.chave">
+          <th mat-header-cell *matHeaderCellDef>{{ coluna.titulo }}</th>
+          <td mat-cell *matCellDef="let item">{{ coluna.valor(item) ?? '-' }}</td>
+        </ng-container>
+      }
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">Ações</span></th>
+        <td mat-cell *matCellDef="let item" class="acoes">
+          @for (acao of acoes(); track acao.rotulo) {
+            @if (!acao.visivel || acao.visivel(item)) {
+              <button
+                mat-icon-button
+                [matTooltip]="acao.rotulo"
+                [attr.aria-label]="acao.rotulo"
+                (click)="acao.executar(item)"
+              >
+                <mat-icon>{{ acao.icone }}</mat-icon>
+              </button>
+            }
+          }
+          @if (editavel()) {
+            <a mat-icon-button matTooltip="Editar" aria-label="Editar" [routerLink]="[item.id]">
+              <mat-icon>edit</mat-icon>
+            </a>
+          }
+          @if (excluivel() && fonte().excluir) {
+            <button
+              mat-icon-button
+              matTooltip="Excluir"
+              aria-label="Excluir"
+              (click)="excluir(item)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="colunasExibidas()"></tr>
+      <tr mat-row *matRowDef="let item; columns: colunasExibidas()"></tr>
+    </table>
+  </div>
+  <mat-paginator
+    [length]="dados.totalElementos"
+    [pageIndex]="paginaAtual()"
+    [pageSize]="tamanhoPagina()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="mudarPagina($event)"
+    aria-label="Paginação"
+  />
+}

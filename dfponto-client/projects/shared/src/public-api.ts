@@ -6,3 +6,5 @@ export * from './lib/ui/cabecalho-pagina';
 export * from './lib/ui/confirmacao';
 export * from './lib/ui/notificacao';
 export * from './lib/providers';
+export * from './lib/api/formulario';
+export * from './lib/ui/tabela-recurso';

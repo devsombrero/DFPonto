@@ -12,7 +12,11 @@ export default withNativeFederation({
   shared: fromPackageJson()
     .patch(['@angular/*'], { includeSecondaries: { keepAll: true } })
     .override({
-      '@angular/common/locales/pt': { singleton: true, strictVersion: true, requiredVersion: 'auto' },
+      '@angular/common/locales/pt': {
+        singleton: true,
+        strictVersion: true,
+        requiredVersion: 'auto',
+      },
     }),
 
   sharedMappings: mappingsFromWorkspace({ singleton: true }).filter(['@dfponto/*']).get(),
