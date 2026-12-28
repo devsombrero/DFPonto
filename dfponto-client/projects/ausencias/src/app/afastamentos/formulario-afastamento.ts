@@ -166,9 +166,12 @@ export class FormularioAfastamento implements OnInit {
   /** Mesmas regras do msAfastamento, para avisar antes de enviar. */
   private validarFim(): void {
     const { dataInicio, dataFim } = this.form.getRawValue();
+    const controle = this.form.controls.dataFim;
     const regra = this.regra();
     let erro = '';
-    if (!dataFim) {
+    if (controle.hasError('matDatepickerParse')) {
+      erro = 'Data inválida';
+    } else if (!dataFim) {
       erro = regra?.exigeFim ? 'Informe a data de fim para este tipo' : '';
     } else if (dataInicio && dataFim < dataInicio) {
       erro = 'O fim não pode ser antes do início';
@@ -180,7 +183,12 @@ export class FormularioAfastamento implements OnInit {
       erro = `Este tipo vai até ${regra.maximoDias} dia(s)`;
     }
     this.erroFim.set(erro);
-    this.form.controls.dataFim.setErrors(erro ? { fim: true } : null);
+    // Mantém os erros do datepicker, como texto que não é data.
+    const outros = { ...controle.errors };
+    delete outros['fim'];
+    controle.setErrors(
+      erro ? { ...outros, fim: true } : Object.keys(outros).length ? outros : null,
+    );
   }
 
   protected salvar(): void {
