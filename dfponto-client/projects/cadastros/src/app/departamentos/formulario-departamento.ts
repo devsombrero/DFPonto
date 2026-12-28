@@ -39,13 +39,15 @@ import { Departamento } from '../modelos';
           <mat-label>Centro de custo</mat-label>
           <input matInput formControlName="centroCusto" />
         </mat-form-field>
-        <mat-form-field>
-          <mat-label>Status</mat-label>
-          <mat-select formControlName="status">
-            <mat-option value="ATIVO">Ativo</mat-option>
-            <mat-option value="INATIVO">Inativo</mat-option>
-          </mat-select>
-        </mat-form-field>
+        @if (id()) {
+          <mat-form-field>
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="ATIVO">Ativo</mat-option>
+              <mat-option value="INATIVO">Inativo</mat-option>
+            </mat-select>
+          </mat-form-field>
+        }
         <mat-form-field class="largo">
           <mat-label>Descrição</mat-label>
           <textarea matInput formControlName="descricao" rows="3"></textarea>

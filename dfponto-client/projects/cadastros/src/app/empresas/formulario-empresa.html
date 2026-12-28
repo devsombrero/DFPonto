@@ -33,13 +33,15 @@
         <input matInput formControlName="telefone" required />
         <mat-error>Informe o telefone</mat-error>
       </mat-form-field>
-      <mat-form-field>
-        <mat-label>Status</mat-label>
-        <mat-select formControlName="status">
-          <mat-option value="ATIVA">Ativa</mat-option>
-          <mat-option value="INATIVA">Inativa</mat-option>
-        </mat-select>
-      </mat-form-field>
+      @if (id()) {
+        <mat-form-field>
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="ATIVA">Ativa</mat-option>
+            <mat-option value="INATIVA">Inativa</mat-option>
+          </mat-select>
+        </mat-form-field>
+      }
     </div>
   </fieldset>
 
