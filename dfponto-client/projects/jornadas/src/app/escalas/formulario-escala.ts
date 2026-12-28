@@ -76,7 +76,7 @@ interface Opcao {
       </div>
       <div class="botoes">
         <a mat-button routerLink="..">Cancelar</a>
-        <button mat-flat-button type="submit" [disabled]="salvando()">Salvar</button>
+        <button mat-flat-button type="submit" [disabled]="salvando() || form.controls.jornadaId.disabled">Salvar</button>
       </div>
     </form>
   `,
@@ -121,6 +121,7 @@ export class FormularioEscala implements OnInit {
       error: (erro) => this.notificacao.erro(erro),
     });
     if (id) {
+      this.form.disable();
       this.api.buscar(id).subscribe({
         next: (escala) => this.preencher(escala),
         error: (erro) => this.notificacao.erro(erro),
@@ -135,11 +136,15 @@ export class FormularioEscala implements OnInit {
       dataInicio: dataLocal(escala.dataInicio),
       dataFim: dataLocal(escala.dataFim),
     });
+    this.form.enable();
     // O msEscalaTrabalhador não troca o vínculo de uma escala existente.
     this.form.controls.vinculoId.disable();
   }
 
   protected salvar(): void {
+    if (this.form.controls.jornadaId.disabled) {
+      return;
+    }
     const { dataInicio, dataFim } = this.form.controls;
     if (dataInicio.value && dataFim.value && dataFim.value < dataInicio.value) {
       dataFim.setErrors({ min: true });

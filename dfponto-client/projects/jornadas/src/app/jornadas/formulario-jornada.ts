@@ -98,7 +98,7 @@ export function validarDia(controle: AbstractControl): ValidationErrors | null {
 
       <div class="botoes">
         <a mat-button routerLink="..">Cancelar</a>
-        <button mat-flat-button type="submit" [disabled]="salvando()">Salvar</button>
+        <button mat-flat-button type="submit" [disabled]="salvando() || form.disabled">Salvar</button>
       </div>
     </form>
   `,
@@ -153,8 +153,13 @@ export class FormularioJornada implements OnInit {
   ngOnInit(): void {
     const id = this.id();
     if (id) {
+      // Sem isso, salvar antes de carregar mandaria a semana padrão no lugar da gravada.
+      this.form.disable();
       this.api.buscar(id).subscribe({
-        next: (jornada) => this.preencher(jornada),
+        next: (jornada) => {
+          this.preencher(jornada);
+          this.form.enable();
+        },
         error: (erro) => this.notificacao.erro(erro),
       });
     }
@@ -180,6 +185,9 @@ export class FormularioJornada implements OnInit {
   }
 
   protected salvar(): void {
+    if (this.form.disabled) {
+      return;
+    }
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
