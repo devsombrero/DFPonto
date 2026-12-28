@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CabecalhoPagina, Coluna, dataLocal, TabelaRecurso } from '@dfponto/shared';
 import { forkJoin } from 'rxjs';
-import { EscalaApi, JornadaApi, VinculoApi } from '../api';
+import { EscalaApi, JornadaApi, OpcoesVinculo } from '../api';
 import { Escala } from '../modelos';
 
 @Component({
@@ -39,11 +39,11 @@ export class ListaEscalas {
   });
 
   constructor() {
-    forkJoin([inject(VinculoApi).listar(0, 100), inject(JornadaApi).listar(0, 100)]).subscribe({
+    forkJoin([inject(OpcoesVinculo).carregar(), inject(JornadaApi).listar(0, 100)]).subscribe({
       next: ([vinculos, jornadas]) =>
         this.nomes.set(
           Object.fromEntries([
-            ...vinculos.conteudo.map((v) => [v.id, `Matrícula ${v.matricula}`]),
+            ...vinculos.map((v) => [v.id, v.rotulo]),
             ...jornadas.conteudo.map((j) => [j.id, j.descricao]),
           ]),
         ),

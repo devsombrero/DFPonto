@@ -32,7 +32,19 @@ export interface Vinculo {
   id: string;
   matricula: string;
   trabalhadorId: string;
+  empresaId: string;
   status: 'ATIVO' | 'AFASTADO' | 'DESLIGADO';
+}
+
+export interface Colaborador {
+  id: string;
+  nome: string;
+}
+
+export interface Empresa {
+  id: string;
+  razaoSocial: string;
+  nomeFantasia?: string;
 }
 
 export const DIAS: { dia: DiaSemana; rotulo: string }[] = [

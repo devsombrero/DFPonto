@@ -8,7 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { CabecalhoPagina, dataIso, dataLocal, Notificacao, semVazios } from '@dfponto/shared';
 import { forkJoin } from 'rxjs';
-import { EscalaApi, JornadaApi, VinculoApi } from '../api';
+import { EscalaApi, JornadaApi, OpcoesVinculo } from '../api';
 import { Escala, horas } from '../modelos';
 
 interface Opcao {
@@ -76,7 +76,13 @@ interface Opcao {
       </div>
       <div class="botoes">
         <a mat-button routerLink="..">Cancelar</a>
-        <button mat-flat-button type="submit" [disabled]="salvando() || form.controls.jornadaId.disabled">Salvar</button>
+        <button
+          mat-flat-button
+          type="submit"
+          [disabled]="salvando() || form.controls.jornadaId.disabled"
+        >
+          Salvar
+        </button>
       </div>
     </form>
   `,
@@ -84,7 +90,7 @@ interface Opcao {
 })
 export class FormularioEscala implements OnInit {
   private readonly api = inject(EscalaApi);
-  private readonly vinculoApi = inject(VinculoApi);
+  private readonly opcoesVinculo = inject(OpcoesVinculo);
   private readonly jornadaApi = inject(JornadaApi);
   private readonly notificacao = inject(Notificacao);
   private readonly router = inject(Router);
@@ -103,13 +109,11 @@ export class FormularioEscala implements OnInit {
 
   ngOnInit(): void {
     const id = this.id();
-    forkJoin([this.vinculoApi.listar(0, 100), this.jornadaApi.listar(0, 100)]).subscribe({
+    forkJoin([this.opcoesVinculo.carregar(), this.jornadaApi.listar(0, 100)]).subscribe({
       next: ([vinculos, jornadas]) => {
         this.vinculos.set(
-          vinculos.conteudo
-            // Na edição o vínculo não muda, então vínculos inativos só aparecem para exibição.
-            .filter((v) => id || v.status === 'ATIVO')
-            .map((v) => ({ id: v.id, rotulo: `Matrícula ${v.matricula}` })),
+          // Na edição o vínculo não muda, então vínculos inativos só aparecem para exibição.
+          vinculos.filter((v) => id || v.status === 'ATIVO'),
         );
         this.jornadas.set(
           jornadas.conteudo.map((j) => ({

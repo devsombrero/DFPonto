@@ -98,7 +98,9 @@ export function validarDia(controle: AbstractControl): ValidationErrors | null {
 
       <div class="botoes">
         <a mat-button routerLink="..">Cancelar</a>
-        <button mat-flat-button type="submit" [disabled]="salvando() || form.disabled">Salvar</button>
+        <button mat-flat-button type="submit" [disabled]="salvando() || form.disabled">
+          Salvar
+        </button>
       </div>
     </form>
   `,
