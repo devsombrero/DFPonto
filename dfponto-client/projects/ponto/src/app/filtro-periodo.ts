@@ -81,14 +81,12 @@ export class FiltroPeriodoVinculo implements OnInit {
 
   private emitir(): void {
     const { vinculoId, dataInicio, dataFim } = this.form.getRawValue();
-    // O range picker preenche o início antes do fim; só emite o período completo.
-    if (dataInicio && !dataFim) {
-      return;
-    }
+    // O range picker preenche o início antes do fim; período incompleto não é enviado.
+    const completo = !dataInicio || !!dataFim;
     this.filtro.set({
       vinculoId: vinculoId ?? '',
-      dataInicio: dataIso(dataInicio),
-      dataFim: dataIso(dataFim),
+      dataInicio: completo ? dataIso(dataInicio) : undefined,
+      dataFim: completo ? dataIso(dataFim) : undefined,
     });
   }
 }
