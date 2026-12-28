@@ -22,14 +22,14 @@ export interface DadosJustificativa {
   ],
   template: `
     <h2 mat-dialog-title>{{ dados.titulo }}</h2>
-    <form (ngSubmit)="confirmar()">
+    <form [formGroup]="form" (ngSubmit)="confirmar()">
       <mat-dialog-content>
         <p>{{ dados.mensagem }}</p>
         <mat-form-field class="campo">
           <mat-label>Justificativa</mat-label>
           <textarea
             matInput
-            [formControl]="justificativa"
+            formControlName="justificativa"
             maxlength="500"
             rows="3"
             required
@@ -52,16 +52,15 @@ export interface DadosJustificativa {
 export class DialogoJustificativa {
   protected readonly dados = inject<DadosJustificativa>(MAT_DIALOG_DATA);
   private readonly dialogo = inject(MatDialogRef<DialogoJustificativa, string>);
-  protected readonly justificativa = inject(FormBuilder).nonNullable.control('', [
-    Validators.required,
-    Validators.pattern(/\S/),
-  ]);
+  protected readonly form = inject(FormBuilder).nonNullable.group({
+    justificativa: ['', [Validators.required, Validators.pattern(/\S/)]],
+  });
 
   protected confirmar(): void {
-    if (this.justificativa.invalid) {
-      this.justificativa.markAsTouched();
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
-    this.dialogo.close(this.justificativa.value.trim());
+    this.dialogo.close(this.form.getRawValue().justificativa.trim());
   }
 }
