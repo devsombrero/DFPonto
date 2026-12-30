@@ -1,0 +1,92 @@
+<dfp-cabecalho-pagina [titulo]="id() ? 'Editar empresa' : 'Nova empresa'" />
+
+<form [formGroup]="form" (ngSubmit)="salvar()">
+  <fieldset>
+    <legend>Dados do empregador</legend>
+    <div class="campos">
+      <mat-form-field class="largo">
+        <mat-label>Razão social</mat-label>
+        <input matInput formControlName="razaoSocial" required />
+        <mat-error>Informe a razão social</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Nome fantasia</mat-label>
+        <input matInput formControlName="nomeFantasia" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>CNPJ</mat-label>
+        <input matInput formControlName="cnpj" inputmode="numeric" maxlength="14" required />
+        <mat-hint>Somente os 14 dígitos</mat-hint>
+        <mat-error>CNPJ deve ter 14 dígitos</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Inscrição estadual</mat-label>
+        <input matInput formControlName="inscricaoEstadual" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email" required />
+        <mat-error>Informe um e-mail válido</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Telefone</mat-label>
+        <input matInput formControlName="telefone" required />
+        <mat-error>Informe o telefone</mat-error>
+      </mat-form-field>
+      @if (id()) {
+        <mat-form-field>
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="ATIVA">Ativa</mat-option>
+            <mat-option value="INATIVA">Inativa</mat-option>
+          </mat-select>
+        </mat-form-field>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset formGroupName="endereco">
+    <legend>Endereço</legend>
+    <div class="campos">
+      <mat-form-field>
+        <mat-label>CEP</mat-label>
+        <input matInput formControlName="cep" inputmode="numeric" maxlength="8" required />
+        <mat-error>CEP deve ter 8 dígitos</mat-error>
+      </mat-form-field>
+      <mat-form-field class="largo">
+        <mat-label>Logradouro</mat-label>
+        <input matInput formControlName="logradouro" required />
+        <mat-error>Informe o logradouro</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Número</mat-label>
+        <input matInput formControlName="numero" required />
+        <mat-error>Informe o número</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Complemento</mat-label>
+        <input matInput formControlName="complemento" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Bairro</mat-label>
+        <input matInput formControlName="bairro" required />
+        <mat-error>Informe o bairro</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Cidade</mat-label>
+        <input matInput formControlName="cidade" required />
+        <mat-error>Informe a cidade</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>UF</mat-label>
+        <input matInput formControlName="uf" maxlength="2" required />
+        <mat-error>UF com duas letras maiúsculas</mat-error>
+      </mat-form-field>
+    </div>
+  </fieldset>
+
+  <div class="botoes">
+    <a mat-button routerLink="..">Cancelar</a>
+    <button mat-flat-button type="submit" [disabled]="salvando()">Salvar</button>
+  </div>
+</form>

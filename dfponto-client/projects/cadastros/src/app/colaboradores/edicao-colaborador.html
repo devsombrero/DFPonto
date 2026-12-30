@@ -1,0 +1,33 @@
+<dfp-cabecalho-pagina titulo="Editar colaborador" />
+
+<form [formGroup]="form" (ngSubmit)="salvar()">
+  <fieldset>
+    <legend>Dados pessoais</legend>
+    <dfp-campos-pessoais [grupo]="grupos.dadosPessoais" />
+  </fieldset>
+  <fieldset>
+    <legend>Contatos</legend>
+    <dfp-campos-contato [grupo]="grupos.contatos" />
+  </fieldset>
+  <fieldset>
+    <legend>Endereço</legend>
+    <dfp-campos-endereco [grupo]="grupos.endereco" />
+  </fieldset>
+  <fieldset>
+    <legend>Documentos</legend>
+    <dfp-campos-documentos [grupo]="grupos.documentos" />
+  </fieldset>
+  <div class="campos">
+    <mat-form-field>
+      <mat-label>Status</mat-label>
+      <mat-select [formControl]="status">
+        <mat-option value="ATIVO">Ativo</mat-option>
+        <mat-option value="INATIVO">Inativo</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="botoes">
+    <a mat-button routerLink="..">Voltar</a>
+    <button mat-flat-button type="submit" [disabled]="salvando()">Salvar</button>
+  </div>
+</form>

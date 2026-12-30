@@ -1,0 +1,98 @@
+<dfp-cabecalho-pagina
+  [titulo]="id() ? 'Editar vínculo' : 'Novo vínculo'"
+  [descricao]="desligado() ? 'Vínculo desligado: somente leitura.' : undefined"
+/>
+
+<form [formGroup]="form" (ngSubmit)="salvar()">
+  <div class="campos">
+    <mat-form-field>
+      <mat-label>Colaborador</mat-label>
+      <mat-select formControlName="trabalhadorId" required>
+        @for (opcao of opcoes().colaboradores; track opcao.id) {
+          <mat-option [value]="opcao.id">{{ opcao.rotulo }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha o colaborador</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Empresa</mat-label>
+      <mat-select formControlName="empresaId" required>
+        @for (opcao of opcoes().empresas; track opcao.id) {
+          <mat-option [value]="opcao.id">{{ opcao.rotulo }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha a empresa</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Cargo</mat-label>
+      <mat-select formControlName="cargoId" required>
+        @for (opcao of opcoes().cargos; track opcao.id) {
+          <mat-option [value]="opcao.id">{{ opcao.rotulo }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha o cargo</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Departamento</mat-label>
+      <mat-select formControlName="departamentoId" required>
+        @for (opcao of opcoes().departamentos; track opcao.id) {
+          <mat-option [value]="opcao.id">{{ opcao.rotulo }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Escolha o departamento</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Matrícula</mat-label>
+      <input matInput formControlName="matricula" maxlength="20" required />
+      <mat-error>Informe a matrícula (até 20 caracteres)</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Tipo de contrato</mat-label>
+      <mat-select formControlName="tipoContrato" required>
+        @for (tipo of tipos; track tipo.valor) {
+          <mat-option [value]="tipo.valor">{{ tipo.rotulo }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Admissão</mat-label>
+      <input matInput [matDatepicker]="admissao" formControlName="dataAdmissao" required />
+      <mat-datepicker-toggle matIconSuffix [for]="admissao" />
+      <mat-datepicker #admissao />
+      <mat-error>Informe a data de admissão</mat-error>
+    </mat-form-field>
+    @if (precisaDataFim()) {
+      <mat-form-field>
+        <mat-label>Fim previsto</mat-label>
+        <input matInput [matDatepicker]="fim" formControlName="dataFimPrevista" required />
+        <mat-datepicker-toggle matIconSuffix [for]="fim" />
+        <mat-datepicker #fim />
+        <mat-error>Obrigatório para este tipo de contrato</mat-error>
+      </mat-form-field>
+    }
+    <mat-form-field>
+      <mat-label>Salário (R$)</mat-label>
+      <input matInput type="number" min="0.01" step="0.01" formControlName="salario" required />
+      <mat-error>Informe um salário maior que zero</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Carga horária semanal (minutos)</mat-label>
+      <input
+        matInput
+        type="number"
+        min="1"
+        max="2640"
+        formControlName="cargaHorariaSemanal"
+        required
+      />
+      <mat-hint>2640 minutos = 44 horas</mat-hint>
+      <mat-error>Entre 1 e 2640 minutos</mat-error>
+    </mat-form-field>
+  </div>
+  <div class="botoes">
+    <a mat-button routerLink="..">Voltar</a>
+    @if (!desligado()) {
+      <button mat-flat-button type="submit" [disabled]="salvando()">Salvar</button>
+    }
+  </div>
+</form>

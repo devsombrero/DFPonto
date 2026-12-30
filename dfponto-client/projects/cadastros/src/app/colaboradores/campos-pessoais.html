@@ -1,0 +1,69 @@
+<div class="campos" [formGroup]="grupo()">
+  <mat-form-field class="largo">
+    <mat-label>Nome completo</mat-label>
+    <input matInput formControlName="nome" required />
+    <mat-error>Informe o nome</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Nome social</mat-label>
+    <input matInput formControlName="nomeSocial" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>CPF</mat-label>
+    <input matInput formControlName="cpf" inputmode="numeric" maxlength="11" required />
+    <mat-hint>Somente os 11 dígitos</mat-hint>
+    <mat-error>CPF deve ter 11 dígitos</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>PIS/PASEP</mat-label>
+    <input matInput formControlName="pisPasep" inputmode="numeric" maxlength="11" />
+    <mat-error>PIS/PASEP deve ter 11 dígitos</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>RG</mat-label>
+    <input matInput formControlName="rgNumero" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Órgão emissor</mat-label>
+    <input matInput formControlName="rgOrgaoEmissor" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>UF do RG</mat-label>
+    <input matInput formControlName="rgUf" maxlength="2" />
+    <mat-error>UF com 2 letras maiúsculas</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Data de nascimento</mat-label>
+    <input matInput [matDatepicker]="nascimento" formControlName="dataNascimento" />
+    <mat-datepicker-toggle matIconSuffix [for]="nascimento" />
+    <mat-datepicker #nascimento startView="multi-year" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Sexo</mat-label>
+    <mat-select formControlName="sexo">
+      @for (opcao of sexos; track opcao.valor) {
+        <mat-option [value]="opcao.valor">{{ opcao.rotulo }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Estado civil</mat-label>
+    <mat-select formControlName="estadoCivil">
+      @for (opcao of estadosCivis; track opcao.valor) {
+        <mat-option [value]="opcao.valor">{{ opcao.rotulo }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Nacionalidade</mat-label>
+    <input matInput formControlName="nacionalidade" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Nome da mãe</mat-label>
+    <input matInput formControlName="mae" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Nome do pai</mat-label>
+    <input matInput formControlName="pai" />
+  </mat-form-field>
+</div>

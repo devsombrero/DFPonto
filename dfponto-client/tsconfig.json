@@ -35,6 +35,12 @@
     },
     {
       "path": "./projects/shared/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/cadastros/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/cadastros/tsconfig.spec.json"
     }
   ]
 }
